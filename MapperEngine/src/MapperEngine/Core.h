@@ -1,0 +1,21 @@
+#pragma once
+
+#ifdef MAPPER_PLATFORM_WINDOWS
+    #ifdef MAPPER_BUILD_DLL
+        #define MAPPER_API __declspec(dllexport)
+    #else
+        #define MAPPER_API __declspec(dllimport)
+    #endif
+#else
+    #error MapperEngine only supports Windows!
+#endif
+
+#ifdef MAPPER_ENABLE_ASSERTS
+    #define MAPPER_ASSERT(x, ...) { if(!(x)) { MAPPER_ERROR("Assertion Failed: {0}", __VA_ARGS__); __debugbreak(); } }
+    #define MAPPER_CORE_ASSERT(x, ...) { if(!(x)) { MAPPER_CORE_ERROR("Assertion Failed: {0}", __VA_ARGS__); __debugbreak(); } }
+#else
+    #define MAPPER_ASSERT(x, ...)
+    #define MAPPER_CORE_ASSERT(x, ...)
+#endif
+
+#define BIT(x) (1 << x)

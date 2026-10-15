@@ -3,12 +3,22 @@
         {
             "name": "Win32",
             "includePath": [
-                "${workspaceFolder}/**"
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/MapperEngine/vendor/**",
+                "${workspaceFolder}/MapperEngine/vendor/glad/include/**",
+                "${workspaceFolder}/MapperEngine/src/**"
             ],
             "defines": [
                 "_DEBUG",
                 "UNICODE",
-                "_UNICODE"
+                "_UNICODE",
+                "MAPPER_PLATFORM_WINDOWS",
+                "MAPPER_BUILD_DLL",
+                "MAPPER_FMT_DEFINE",
+                "MAPPER_ENABLE_ASSERTS"
+            ],
+            "forcedInclude": [
+                "${workspaceFolder}/MapperEngine/src/mppch.h"
             ],
             "windowsSdkVersion": "10.0.22621.0",
             "compilerPath": "cl.exe",

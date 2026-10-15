@@ -11,5 +11,5 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 include("${CMAKE_CURRENT_SOURCE_DIR}/Dependencies.cmake")
 
 # Projects
-add_subdirectory(Core)
+add_subdirectory(MapperEngine)
 add_subdirectory(App)

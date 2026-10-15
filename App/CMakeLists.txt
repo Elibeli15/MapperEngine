@@ -3,13 +3,13 @@
 #
 
 set(SOURCES
-    Source/Main.cpp
-    Source/AppLayer.h
-    Source/AppLayer.cpp
-    Source/VoidLayer.h
-    Source/VoidLayer.cpp
-    Source/OverlayLayer.h
-    Source/OverlayLayer.cpp
+    src/Main.cpp
+    src/AppLayer.h
+    src/AppLayer.cpp
+    src/VoidLayer.h
+    src/VoidLayer.cpp
+    src/OverlayLayer.h
+    src/OverlayLayer.cpp
 )
 
 add_executable(App)
@@ -23,9 +23,9 @@ add_compile_definitions(
     GLFW_INCLUDE_NONE
 )
 
-target_link_libraries(App Core)
+target_link_libraries(App MapperEngine)
 
-target_include_directories(App PRIVATE Source)
+target_include_directories(App PRIVATE src)
 
 add_custom_command(TARGET App POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
