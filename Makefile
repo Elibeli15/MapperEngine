@@ -65,7 +65,7 @@ ifneq (,$(MapperEngine_config))
 	@${MAKE} --no-print-directory -C MapperEngine -f Makefile config=$(MapperEngine_config)
 endif
 
-App: MapperEngine
+App: MapperEngine GLFW Glad ImGui
 ifneq (,$(App_config))
 	@echo "==== Building App ($(App_config)) ===="
 	@${MAKE} --no-print-directory -C App -f Makefile config=$(App_config)

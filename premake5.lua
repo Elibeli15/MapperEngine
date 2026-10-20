@@ -26,8 +26,10 @@ group ""
 
 project "MapperEngine"
     location "MapperEngine"
-    kind "SharedLib"
+    kind "StaticLib"
     language "C++"
+    cppdialect "C++20"
+    staticruntime "on"
 
     targetdir ("bin/" .. outputdir .. "/%{prj.name}")
     objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
@@ -42,6 +44,11 @@ project "MapperEngine"
 		"%{prj.name}/vendor/stb_image/**.cpp",
 		"%{prj.name}/vendor/glm/glm/**.hpp",
 		"%{prj.name}/vendor/glm/glm/**.inl"
+    }
+
+    defines
+    {
+        "_CRT_SECURE_NO_WARNINGS"
     }
     
     includedirs
@@ -67,54 +74,38 @@ project "MapperEngine"
     }
 
     filter "system:windows"
-        cppdialect "C++20"
-        staticruntime "Off"
         systemversion "latest"
 
         defines
         {
             "MAPPER_PLATFORM_WINDOWS",
-            "MAPPER_BUILD_DLL",
-            "MAPPER_FMT_DEFINE"
+            --"MAPPER_BUILD_DLL",
+            "MAPPER_FMT_DEFINE"--,
+            --"GLFW_INCLUDE_NONE"
         }
-
-        --postbuildcommands
-        --{
-        --    "({MKDIR} %[bin/" .. outputdir .. "/App]"),
-        --    "({COPYFILE} %{cfg.buildtarget.relpath} %[bin/" .. outputdir .. "/App])"
-        --}
-
-        postbuildcommands
-        {
-            'mkdir -p "%{wks.location}/bin/' .. outputdir .. '/App"',
-            'cp -f "%{wks.location}/bin/' .. outputdir .. '/MapperEngine/MapperEngine.dll" "%{wks.location}/bin/' .. outputdir .. '/App/"'
-        }
-
-        --postbuildcommands
-        --{
-        --    ("{COPY} %{cfg.buildtarget.relpath} \"../bin/" .. outputdir .. "/App\"")
-        --}
 
     filter "configurations:Debug"
         defines "MAPPER_DEBUG"
         runtime "Debug"
-        symbols "On"
+        symbols "on"
 
     filter "configurations:Release"
         defines "MAPPER_RELEASE"
         runtime "Release"
-        optimize "On"
+        optimize "on"
     
     filter "configurations:Dist"
         defines "MAPPER_DIST"
         runtime "Release"
-        optimize "On"
+        optimize "on"
 
 
 project "App"
     location "App"
     kind "ConsoleApp"
     language "C++"
+    cppdialect "C++20"
+    staticruntime "on"
 
     targetdir ("bin/" .. outputdir .. "/%{prj.name}")
     objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
@@ -135,20 +126,35 @@ project "App"
     {
         "MapperEngine/vendor/spdlog/include",
         "MapperEngine/src",
+        "MapperEngine/vendor",
         "%{IncludeDir.GLFW}",
         "%{IncludeDir.glm}",
-        "%{IncludeDir.Glad}"
+        "%{IncludeDir.Glad}",
+        "%{IncludeDir.ImGui}"
     }
 
     links
     {
-        "MapperEngine"
+        "MapperEngine",
+        "GLFW",
+        "Glad",
+        "ImGui",
+        "opengl32",
+        "gdi32",
+        "user32",
+        "kernel32"
     }
 
     filter { "system:windows", "action:gmake" }
         linkoptions { "-mconsole" }
-        cppdialect "C++20"
-        staticruntime "Off"
+        systemversion "latest"
+
+        defines
+        {
+            "MAPPER_PLATFORM_WINDOWS"
+        }
+
+    filter "system:windows"
         systemversion "latest"
 
         defines
@@ -162,33 +168,17 @@ project "App"
         --    'cp -rn "%{wks.location}/App/Textures" "%{wks.location}/bin/' .. outputdir .. '/App/"'
         --}
 
-    filter "system:windows"
-        cppdialect "C++20"
-        staticruntime "Off"
-        systemversion "latest"
-
-        defines
-        {
-            "MAPPER_PLATFORM_WINDOWS"
-        }
-
-        postbuildcommands
-        {
-            'cp -rn "%{wks.location}/App/Shaders" "%{wks.location}/bin/' .. outputdir .. '/App/"',
-            'cp -rn "%{wks.location}/App/Textures" "%{wks.location}/bin/' .. outputdir .. '/App/"'
-        }
-
     filter "configurations:Debug"
         defines "MAPPER_DEBUG"
         runtime "Debug"
-        symbols "On"
+        symbols "on"
 
     filter "configurations:Release"
         defines "MAPPER_RELEASE"
         runtime "Release"
-        optimize "On"
+        optimize "on"
     
     filter "configurations:Dist"
         defines "MAPPER_DIST"
         runtime "Release"
-        optimize "On"
+        optimize "on"

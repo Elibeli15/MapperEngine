@@ -3,6 +3,9 @@
 
 #include "Renderer/GLUtils.h"
 #include "Events/WindowEvents.h"
+#include "Input.h"
+
+#include <GLFW/glfw3.h>
 
 #include <glm/glm.hpp>
 
@@ -23,13 +26,11 @@ namespace MapperEngine
 		m_Window = std::unique_ptr<Window>(Window::Create());
 		m_Window->SetEventCallback(MAPPER_BIND_EVENT_FN(Application::OnEvent));
 
-		MAPPER_CORE_INFO("Initializing Renderer MessageCallback!");
+		m_ImGuiLayer = new ImGuiLayer();
+		PushOverlay(m_ImGuiLayer);
+
 		Renderer::Utils::InitOpenGLDebugMessageCallback();
 		MAPPER_CORE_INFO("Initialized Renderer MessageCallback!");
-
-		GLFWwindow* current = glfwGetCurrentContext();
-		if (current == nullptr)
-			MAPPER_CORE_ERROR("Current context is null!");
 	}
 
 	Application::~Application()
@@ -106,6 +107,7 @@ namespace MapperEngine
 			}
 
 			// NOTE: rendering can be done elsewhere (eg. render thread)
+			m_ImGuiLayer->Begin();
 			for (Layer* layer : m_LayerStack)
 			{
 				layer->OnRender();
@@ -113,6 +115,7 @@ namespace MapperEngine
 				AppRenderEvent event;
 				QueueEvent(event);
 			}
+			m_ImGuiLayer->End();
 
 			m_Window->OnUpdate();
 

@@ -7,7 +7,7 @@
 
 void VoidLayer::OnUpdate(float ts)
 {
-	/*if (glfwGetKey(MapperEngine::Application::Get().GetWindow()->GetHandle(), GLFW_KEY_2) == GLFW_PRESS)
+	/*if (glfwGetKey(MapperEngine::Application::Get().GetWindow()->GetWindow(), GLFW_KEY_2) == GLFW_PRESS)
 	{
 		TransitionTo<AppLayer>();
 	}*/

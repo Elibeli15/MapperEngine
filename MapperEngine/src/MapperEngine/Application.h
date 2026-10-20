@@ -7,6 +7,8 @@
 #include "Events/Event.h"
 #include "Events/WindowEvents.h"
 
+#include "ImGui/ImGuiLayer.h"
+
 int main(int argc, char** argv);
 
 namespace MapperEngine
@@ -37,7 +39,7 @@ namespace MapperEngine
     };
     
 
-    class MAPPER_API Application
+    class Application
     {
     public:
         Application(const ApplicationSpecification& specification = ApplicationSpecification());
@@ -98,6 +100,7 @@ namespace MapperEngine
     private:
         ApplicationSpecification m_Specification;
         std::unique_ptr<Window> m_Window;
+        ImGuiLayer* m_ImGuiLayer;
         bool m_Running = true;
         bool m_Minimized = false;
         LayerStack m_LayerStack;

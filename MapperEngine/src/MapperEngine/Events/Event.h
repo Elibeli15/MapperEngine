@@ -31,7 +31,7 @@ namespace MapperEngine
 
     #define EVENT_CLASS_CATEGORY(category) virtual int GetCategoryFlags() const override { return category; }
 
-    class MAPPER_API Event
+    class Event
     {
         friend class EventDispatcher;
     public:    

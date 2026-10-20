@@ -1,5 +1,7 @@
 #include <MapperGameEngine.h>
 
+#include "imgui/imgui.h"
+
 class ExampleLayer : public MapperEngine::Layer
 {
 public:
@@ -12,6 +14,13 @@ public:
 	void OnUpdate(float dt) override
 	{
 		//MAPPER_INFO("AxampleLayer::Update");
+	}
+
+	virtual void OnRender() override
+	{
+		ImGui::Begin("Test");
+		ImGui::Text("Hello World!");
+		ImGui::End();
 	}
 
 	void OnEvent(MapperEngine::Event& e)
@@ -29,7 +38,6 @@ public:
 	{
 		MAPPER_INFO("Pushing Layers!");
 		PushLayer(new ExampleLayer());
-		PushOverlay(new MapperEngine::ImGuiLayer());
 		MAPPER_INFO("Done Pushing Layers!");
 	}
 

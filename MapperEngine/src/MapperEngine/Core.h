@@ -1,11 +1,15 @@
 #pragma once
 
 #ifdef MAPPER_PLATFORM_WINDOWS
-    #ifdef MAPPER_BUILD_DLL
-        #define MAPPER_API __declspec(dllexport)
-    #else
-        #define MAPPER_API __declspec(dllimport)
-    #endif
+//#if MAPPER_DYNAMIC_LINK
+//    #ifdef MAPPER_BUILD_DLL
+//        #define MAPPER_API __declspec(dllexport)
+//    #else
+//        #define MAPPER_API __declspec(dllimport)
+//    #endif
+//#else
+//    #define MAPPER_API
+//#endif
 #else
     #error MapperEngine only supports Windows!
 #endif

@@ -6,7 +6,7 @@
 
 namespace MapperEngine {
 
-	class MAPPER_API LayerStack
+	class LayerStack
 	{
 	public:
 		LayerStack() = default;

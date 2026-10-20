@@ -24,7 +24,7 @@ namespace MapperEngine
         EventCallbackFn EventCallback;
     };
 
-    class MAPPER_API Window
+    class Window
     {
     public:
         Window(const WindowSpecification& specification = WindowSpecification());
@@ -42,7 +42,7 @@ namespace MapperEngine
 
         bool ShouldClose() const;
 
-        GLFWwindow* GetHandle() const { return m_Handle; }
+        GLFWwindow* GetWindow() const { return m_Handle; }
     private:
         WindowSpecification m_Specification;
 

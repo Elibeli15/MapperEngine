@@ -5,6 +5,10 @@
 #include "MapperEngine/Events/WindowEvents.h"
 #include "MapperEngine/Events/InputEvents.h"
 
+// TEMPORARY
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+
 namespace MapperEngine {
 
     class WindowsWindow : public Window
@@ -24,7 +28,7 @@ namespace MapperEngine {
         glm::vec2 GetFramebufferSize() const override;
         glm::vec2 GetMousePos() const override;
 
-        GLFWwindow* GetHandle() const override { return m_Window; }
+        virtual void* GetNativeWindow() const override { return m_Window; }
 
         // Window attributes
         inline void SetEventCallback(const EventCallbackFn& callback) override { m_Data.EventCallback = callback; }

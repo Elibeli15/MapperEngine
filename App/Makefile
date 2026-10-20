@@ -19,7 +19,7 @@ endif
 # #############################################
 
 RESCOMP = windres
-INCLUDES += -I../MapperEngine/vendor/spdlog/include -I../MapperEngine/src -I../MapperEngine/vendor/GLFW/include -I../MapperEngine/vendor/glm -I../MapperEngine/vendor/glad/include
+INCLUDES += -I../MapperEngine/vendor/spdlog/include -I../MapperEngine/src -I../MapperEngine/vendor -I../MapperEngine/vendor/GLFW/include -I../MapperEngine/vendor/glm -I../MapperEngine/vendor/glad/include -I../MapperEngine/vendor/imgui
 FORCE_INCLUDE +=
 ALL_CPPFLAGS += $(CPPFLAGS) -MD -MP $(DEFINES) $(INCLUDES)
 ALL_RESFLAGS += $(RESFLAGS) $(DEFINES) $(INCLUDES)
@@ -27,6 +27,8 @@ LINKCMD = $(CXX) -o "$@" $(OBJECTS) $(RESOURCES) $(ALL_LDFLAGS) $(LIBS)
 define PREBUILDCMDS
 endef
 define PRELINKCMDS
+endef
+define POSTBUILDCMDS
 endef
 
 ifeq ($(config),debug)
@@ -36,14 +38,9 @@ OBJDIR = ../bin-int/Debug-windows-x86_64/App
 DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_DEBUG
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -g
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -g -std=c++20
-LIBS += ../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.lib
-LDDEPS += ../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.lib
+LIBS += ../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.lib ../MapperEngine/vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib ../MapperEngine/vendor/imgui/bin/Debug-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
+LDDEPS += ../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.lib ../MapperEngine/vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib ../MapperEngine/vendor/imgui/bin/Debug-windows-x86_64/ImGui/ImGui.lib
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64
-define POSTBUILDCMDS
-	@echo Running postbuild commands
-	cp -rn "../App/Shaders" "../bin/Debug-windows-x86_64/App/"
-	cp -rn "../App/Textures" "../bin/Debug-windows-x86_64/App/"
-endef
 
 else ifeq ($(config),release)
 TARGETDIR = ../bin/Release-windows-x86_64/App
@@ -52,14 +49,9 @@ OBJDIR = ../bin-int/Release-windows-x86_64/App
 DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_RELEASE
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
-LIBS += ../bin/Release-windows-x86_64/MapperEngine/MapperEngine.lib
-LDDEPS += ../bin/Release-windows-x86_64/MapperEngine/MapperEngine.lib
+LIBS += ../bin/Release-windows-x86_64/MapperEngine/MapperEngine.lib ../MapperEngine/vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib ../MapperEngine/vendor/imgui/bin/Release-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
+LDDEPS += ../bin/Release-windows-x86_64/MapperEngine/MapperEngine.lib ../MapperEngine/vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib ../MapperEngine/vendor/imgui/bin/Release-windows-x86_64/ImGui/ImGui.lib
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
-define POSTBUILDCMDS
-	@echo Running postbuild commands
-	cp -rn "../App/Shaders" "../bin/Release-windows-x86_64/App/"
-	cp -rn "../App/Textures" "../bin/Release-windows-x86_64/App/"
-endef
 
 else ifeq ($(config),dist)
 TARGETDIR = ../bin/Dist-windows-x86_64/App
@@ -68,14 +60,9 @@ OBJDIR = ../bin-int/Dist-windows-x86_64/App
 DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_DIST
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
-LIBS += ../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.lib
-LDDEPS += ../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.lib
+LIBS += ../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.lib ../MapperEngine/vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib ../MapperEngine/vendor/imgui/bin/Dist-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
+LDDEPS += ../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.lib ../MapperEngine/vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib ../MapperEngine/vendor/imgui/bin/Dist-windows-x86_64/ImGui/ImGui.lib
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
-define POSTBUILDCMDS
-	@echo Running postbuild commands
-	cp -rn "../App/Shaders" "../bin/Dist-windows-x86_64/App/"
-	cp -rn "../App/Textures" "../bin/Dist-windows-x86_64/App/"
-endef
 
 endif
 

@@ -26,59 +26,46 @@ INCLUDES += -Isrc -Ivendor/spdlog/include -Ivendor/stb_image -Ivendor/GLFW/inclu
 FORCE_INCLUDE +=
 ALL_CPPFLAGS += $(CPPFLAGS) -MD -MP $(DEFINES) $(INCLUDES)
 ALL_RESFLAGS += $(RESFLAGS) $(DEFINES) $(INCLUDES)
-LINKCMD = $(CXX) -o "$@" $(OBJECTS) $(RESOURCES) $(ALL_LDFLAGS) $(LIBS)
+LINKCMD = $(AR) -rcs "$@" $(OBJECTS)
 define PREBUILDCMDS
 endef
 define PRELINKCMDS
 endef
+define POSTBUILDCMDS
+endef
 
 ifeq ($(config),debug)
 TARGETDIR = ../bin/Debug-windows-x86_64/MapperEngine
-TARGET = $(TARGETDIR)/MapperEngine.dll
+TARGET = $(TARGETDIR)/MapperEngine.lib
 OBJDIR = ../bin-int/Debug-windows-x86_64/MapperEngine
-DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_BUILD_DLL -DMAPPER_FMT_DEFINE -DMAPPER_DEBUG
+DEFINES += -D_CRT_SECURE_NO_WARNINGS -DMAPPER_PLATFORM_WINDOWS -DMAPPER_FMT_DEFINE -DMAPPER_DEBUG
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -g
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -g -std=c++20
 LIBS += vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Debug-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
 LDDEPS += vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Debug-windows-x86_64/ImGui/ImGui.lib
-ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -shared -Wl,--out-implib="../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.lib"
-define POSTBUILDCMDS
-	@echo Running postbuild commands
-	mkdir -p "../bin/Debug-windows-x86_64/App"
-	cp -f "../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.dll" "../bin/Debug-windows-x86_64/App/"
-endef
+ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64
 
 else ifeq ($(config),release)
 TARGETDIR = ../bin/Release-windows-x86_64/MapperEngine
-TARGET = $(TARGETDIR)/MapperEngine.dll
+TARGET = $(TARGETDIR)/MapperEngine.lib
 OBJDIR = ../bin-int/Release-windows-x86_64/MapperEngine
-DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_BUILD_DLL -DMAPPER_FMT_DEFINE -DMAPPER_RELEASE
+DEFINES += -D_CRT_SECURE_NO_WARNINGS -DMAPPER_PLATFORM_WINDOWS -DMAPPER_FMT_DEFINE -DMAPPER_RELEASE
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
 LIBS += vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Release-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
 LDDEPS += vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Release-windows-x86_64/ImGui/ImGui.lib
-ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -shared -Wl,--out-implib="../bin/Release-windows-x86_64/MapperEngine/MapperEngine.lib" -s
-define POSTBUILDCMDS
-	@echo Running postbuild commands
-	mkdir -p "../bin/Release-windows-x86_64/App"
-	cp -f "../bin/Release-windows-x86_64/MapperEngine/MapperEngine.dll" "../bin/Release-windows-x86_64/App/"
-endef
+ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
 
 else ifeq ($(config),dist)
 TARGETDIR = ../bin/Dist-windows-x86_64/MapperEngine
-TARGET = $(TARGETDIR)/MapperEngine.dll
+TARGET = $(TARGETDIR)/MapperEngine.lib
 OBJDIR = ../bin-int/Dist-windows-x86_64/MapperEngine
-DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_BUILD_DLL -DMAPPER_FMT_DEFINE -DMAPPER_DIST
+DEFINES += -D_CRT_SECURE_NO_WARNINGS -DMAPPER_PLATFORM_WINDOWS -DMAPPER_FMT_DEFINE -DMAPPER_DIST
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
 LIBS += vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Dist-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
 LDDEPS += vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Dist-windows-x86_64/ImGui/ImGui.lib
-ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -shared -Wl,--out-implib="../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.lib" -s
-define POSTBUILDCMDS
-	@echo Running postbuild commands
-	mkdir -p "../bin/Dist-windows-x86_64/App"
-	cp -f "../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.dll" "../bin/Dist-windows-x86_64/App/"
-endef
+ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
 
 endif
 
@@ -102,6 +89,7 @@ GENERATED += $(OBJDIR)/Log.o
 GENERATED += $(OBJDIR)/OLD_Window.o
 GENERATED += $(OBJDIR)/Renderer.o
 GENERATED += $(OBJDIR)/Shader.o
+GENERATED += $(OBJDIR)/WindowsInput.o
 GENERATED += $(OBJDIR)/WindowsWindow.o
 GENERATED += $(OBJDIR)/stb_image.o
 OBJECTS += $(OBJDIR)/Application.o
@@ -114,6 +102,7 @@ OBJECTS += $(OBJDIR)/Log.o
 OBJECTS += $(OBJDIR)/OLD_Window.o
 OBJECTS += $(OBJDIR)/Renderer.o
 OBJECTS += $(OBJDIR)/Shader.o
+OBJECTS += $(OBJDIR)/WindowsInput.o
 OBJECTS += $(OBJDIR)/WindowsWindow.o
 OBJECTS += $(OBJDIR)/stb_image.o
 
@@ -207,6 +196,9 @@ $(OBJDIR)/Renderer.o: src/MapperEngine/Renderer/Renderer.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/Shader.o: src/MapperEngine/Renderer/Shader.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/WindowsInput.o: src/Platform/Windows/WindowsInput.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/WindowsWindow.o: src/Platform/Windows/WindowsWindow.cpp

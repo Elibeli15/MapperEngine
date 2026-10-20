@@ -9,7 +9,7 @@ namespace MapperEngine {
 	// Key Events
 	//
 
-	class MAPPER_API KeyEvent : public Event
+	class KeyEvent : public Event
 	{
 	public:
 		inline KeyCode GetKeyCode() const { return m_KeyCode; }
@@ -22,7 +22,7 @@ namespace MapperEngine {
 		KeyCode m_KeyCode;
 	};
 
-	class MAPPER_API KeyPressedEvent : public KeyEvent
+	class KeyPressedEvent : public KeyEvent
 	{
 	public:
 		KeyPressedEvent(const KeyCode keycode, bool isRepeat)
@@ -40,7 +40,7 @@ namespace MapperEngine {
 		bool m_IsRepeat;
 	};
 
-	class MAPPER_API KeyReleasedEvent : public KeyEvent
+	class KeyReleasedEvent : public KeyEvent
 	{
 	public:
 		KeyReleasedEvent(const KeyCode keycode)
@@ -54,7 +54,7 @@ namespace MapperEngine {
 		EVENT_CLASS_TYPE(KeyReleased)
 	};
 
-	class MAPPER_API KeyTypedEvent : public KeyEvent
+	class KeyTypedEvent : public KeyEvent
 	{
 	public:
 		KeyTypedEvent(const KeyCode keycode)
@@ -72,7 +72,7 @@ namespace MapperEngine {
 	// Mouse Events
 	//
 
-	class MAPPER_API MouseMovedEvent : public Event
+	class MouseMovedEvent : public Event
 	{
 	public:
 		MouseMovedEvent(double x, double y)
@@ -92,7 +92,7 @@ namespace MapperEngine {
 		double m_MouseX, m_MouseY;
 	};
 
-	class MAPPER_API MouseScrolledEvent : public Event
+	class MouseScrolledEvent : public Event
 	{
 	public:
 		MouseScrolledEvent(double xOffset, double yOffset)
@@ -112,7 +112,7 @@ namespace MapperEngine {
 		double m_XOffset, m_YOffset;
 	};
 
-	class MAPPER_API MouseButtonEvent : public Event
+	class MouseButtonEvent : public Event
 	{
 	public:
 		inline int GetMouseButton() const { return m_Button; }
@@ -125,7 +125,7 @@ namespace MapperEngine {
 		int m_Button;
 	};
 
-	class MAPPER_API MouseButtonPressedEvent : public MouseButtonEvent
+	class MouseButtonPressedEvent : public MouseButtonEvent
 	{
 	public:
 		MouseButtonPressedEvent(int button)
@@ -139,7 +139,7 @@ namespace MapperEngine {
 		EVENT_CLASS_TYPE(MouseButtonPressed)
 	};
 
-	class MAPPER_API MouseButtonReleasedEvent : public MouseButtonEvent
+	class MouseButtonReleasedEvent : public MouseButtonEvent
 	{
 	public:
 		MouseButtonReleasedEvent(int button)

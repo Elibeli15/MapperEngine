@@ -5,8 +5,8 @@
 #include "MapperEngine/Core.h"
 #include "MapperEngine/Events/Event.h"
 
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
+//#include <glad/glad.h>
+//#include <GLFW/glfw3.h>
 
 #include <glm/glm.hpp>
 
@@ -30,7 +30,7 @@ namespace MapperEngine
     };
 
     // Interface representing a desktop system based Window
-    class MAPPER_API Window
+    class Window
     {
     public:
         using EventCallbackFn = std::function<void(Event&)>; 
@@ -48,7 +48,7 @@ namespace MapperEngine
         virtual glm::vec2 GetFramebufferSize() const = 0;
         virtual glm::vec2 GetMousePos() const = 0;
 
-        virtual GLFWwindow* GetHandle() const = 0;
+        virtual void* GetNativeWindow() const = 0;
 
         // Window attributes
         virtual void SetEventCallback(const EventCallbackFn& callback) = 0;

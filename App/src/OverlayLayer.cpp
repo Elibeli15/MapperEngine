@@ -84,7 +84,7 @@ void OverlayLayer::OnUpdate(float ts)
 
 #if OLD
 	// Transition layer when button clicked
-	if (m_IsHovered && m_Pressed && glfwGetMouseButton(MapperEngine::Application::Get().GetWindow()->GetHandle(), GLFW_MOUSE_BUTTON_LEFT) == GLFW_RELEASE)
+	if (m_IsHovered && m_Pressed && glfwGetMouseButton(MapperEngine::Application::Get().GetWindow()->GetWindow(), GLFW_MOUSE_BUTTON_LEFT) == GLFW_RELEASE)
 	{
 		auto voidLayer = MapperEngine::Application::Get().GetLayer<VoidLayer>();
 		if (voidLayer)
@@ -98,7 +98,7 @@ void OverlayLayer::OnUpdate(float ts)
 		}
 	}
 
-	m_Pressed = m_IsHovered && glfwGetMouseButton(MapperEngine::Application::Get().GetWindow()->GetHandle(), GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
+	m_Pressed = m_IsHovered && glfwGetMouseButton(MapperEngine::Application::Get().GetWindow()->GetWindow(), GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
 #endif
 }
 
