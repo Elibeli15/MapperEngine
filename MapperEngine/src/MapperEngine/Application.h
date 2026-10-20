@@ -5,15 +5,29 @@
 #include "LayerStack.h"
 #include "Window.h"
 #include "Events/Event.h"
+#include "Events/WindowEvents.h"
 
-#include <glm/glm.hpp>
+int main(int argc, char** argv);
 
 namespace MapperEngine
 {
+    struct ApplicationCommandLineArgs
+	{
+		int Count = 0;
+		char** Args = nullptr;
+
+		const char* operator[](int index) const
+		{
+            MAPPER_CORE_ASSERT(index >= 0 && index < Count, "Index out of range");
+			return Args[index];
+		}
+	};
+
     struct ApplicationSpecification
     {
         std::string Name = "Application";
-        WindowSpecification WindowSpec;
+        std::string WorkingDirectory;
+        ApplicationCommandLineArgs CommandLineArgs;
     };
 
     struct TransitionQueue_t
@@ -29,32 +43,33 @@ namespace MapperEngine
         Application(const ApplicationSpecification& specification = ApplicationSpecification());
         virtual ~Application();
 
-        void Run();
         void Stop();
-
-        void RaiseEvent(Event& event);
-
-        /* Old Implementation (without LayerStack class)
-        template<typename TLayer>
-        requires(std::is_base_of_v<Layer, TLayer>)
-        void PushLayer()
-        {
-            m_LayerStack.push_back(std::make_unique<TLayer>());
-        }*/
-
+        
+        void OnEvent(Event& e);
+        
         void PushLayer(Layer* layer);
 		void PushOverlay(Layer* layer);
 
+        Window& GetWindow() { return *m_Window; }
+        
+        static Application& Get() { return *s_Application; }
+        
+		const ApplicationSpecification& GetSpecification() const { return m_Specification; }
+        
+        static float GetTime();
+
+        //void SubmitToMainThread(const std::function<void()>& function);
+        
         void AddToTransitionQueue(TransitionQueue_t transition)
         {
             m_TransitionQueue.push_back(std::move(transition));
         }
-
-        void QueueEvent(Event& event)
+        
+        void QueueEvent(Event& e)
         {
-            m_EventStack.emplace_back(event.Clone());
+            m_EventStack.emplace_back(e.Clone());
         }
-
+        
         template<typename TLayer>
         requires(std::is_base_of_v<Layer, TLayer>)
         TLayer* GetLayer()
@@ -68,32 +83,37 @@ namespace MapperEngine
             }
             return nullptr;
         }
+        
+    private:
+        void Run();
+        void RaiseEvent(Event& event);
 
-        glm::vec2 GetFramebufferSize() const;
-
-        //std::unique_ptr<Window> GetWindow() const { return m_Window; }
-        glm::vec2 GetMousePos() const { return m_Window->GetMousePos(); }
-
-        static Application& Get();
-        static float GetTime();
-
-        void DispatchEvents();
+        bool OnWindowClose(WindowCloseEvent& e);
+        bool OnWindowResize(WindowResizeEvent& e);
+        
+        //void ExecuteMainThread();
+        
         void TransitionLayers(std::function<void(Layer* activeLayer, std::unique_ptr<Layer> toLayer)> func);
+        void DispatchEvents();
     private:
         ApplicationSpecification m_Specification;
         std::unique_ptr<Window> m_Window;
-        bool m_Running = false;
-
-        //std::vector<std::unique_ptr<Layer>> m_LayerStack;
+        bool m_Running = true;
+        bool m_Minimized = false;
         LayerStack m_LayerStack;
+        float m_LastFrameTime = 0.0f;
+
+        std::vector<std::function<void()>> m_MainThreadQueue;
+		std::mutex m_MainThreadQueueMutex;
 
         std::vector<std::unique_ptr<Event>> m_EventStack;
-
-        //Var for LayerTransition, maybe sum like Datatype {curren Layer; transition to layer} and push it on an queue
         std::vector<TransitionQueue_t> m_TransitionQueue;
 
         friend class Layer;
+    private:
+        static Application* s_Application;
+        friend int ::main(int argc, char** argv);
     };
 
-    Application* CreateApplication();
+    Application* CreateApplication(ApplicationCommandLineArgs args = ApplicationCommandLineArgs());
 }

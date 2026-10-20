@@ -5,8 +5,6 @@
 #include "MapperEngine/Events/WindowEvents.h"
 #include "MapperEngine/Events/InputEvents.h"
 
-#include <GLFW/glfw3.h>
-
 namespace MapperEngine {
 
     class WindowsWindow : public Window

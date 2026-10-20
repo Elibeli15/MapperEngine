@@ -6,7 +6,8 @@
 
 #include <filesystem>
 
-namespace Renderer {
+namespace Renderer
+{
 
 	struct Texture
 	{

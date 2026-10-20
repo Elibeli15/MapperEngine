@@ -114,7 +114,7 @@ void OverlayLayer::OnRender()
 
 	glBindTextureUnit(0, m_Texture.Handle);
 
-	glm::vec2 framebufferSize = MapperEngine::Application::Get().GetFramebufferSize();
+	glm::vec2 framebufferSize = MapperEngine::Application::Get().GetWindow().GetFramebufferSize();
 	glViewport(0, 0, static_cast<GLsizei>(framebufferSize.x), static_cast<GLsizei>(framebufferSize.y));
 
 	// Render
@@ -127,8 +127,8 @@ void OverlayLayer::OnRender()
 
 bool OverlayLayer::IsButtonHovered() const
 {
-	glm::vec2 framebufferSize = MapperEngine::Application::Get().GetFramebufferSize();
-	glm::vec2 mousePos = MapperEngine::Application::Get().GetMousePos();
+	glm::vec2 framebufferSize = MapperEngine::Application::Get().GetWindow().GetFramebufferSize();
+	glm::vec2 mousePos = MapperEngine::Application::Get().GetWindow().GetMousePos();
 	glm::vec2 normalizedMousePos = (mousePos / framebufferSize) * 2.0f - 1.0f;
 	normalizedMousePos.y *= -1.0f;
 

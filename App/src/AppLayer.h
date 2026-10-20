@@ -14,7 +14,7 @@ public:
 	AppLayer();
 	virtual ~AppLayer();
 
-	//virtual void OnAttach() override;
+	virtual void OnAttach() override;
 
 	virtual void OnEvent(MapperEngine::Event& event) override;
 
@@ -23,7 +23,7 @@ public:
 private:
 	bool OnMouseButtonPressed(MapperEngine::MouseButtonPressedEvent& event);
 	bool OnMouseMoved(MapperEngine::MouseMovedEvent& event);
-	bool OnWindowClosed(MapperEngine::WindowClosedEvent& event);
+	bool OnWindowClosed(MapperEngine::WindowCloseEvent& event);
 private:
 	uint32_t m_Shader = 0;
 	uint32_t m_VertexArray = 0;

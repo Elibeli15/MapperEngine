@@ -67,6 +67,8 @@ namespace Renderer::Utils
 
     void InitOpenGLDebugMessageCallback()
     {
+		MAPPER_CORE_INFO("Setting Renderer MessageCallback!");
         glDebugMessageCallback(GLDebugCallback, nullptr);
+		MAPPER_CORE_INFO("Set Renderer MessageCallback!");
     }
 }

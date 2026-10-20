@@ -11,18 +11,21 @@ endif
 ifeq ($(config),debug)
   GLFW_config = debug
   Glad_config = debug
+  ImGui_config = debug
   MapperEngine_config = debug
   App_config = debug
 
 else ifeq ($(config),release)
   GLFW_config = release
   Glad_config = release
+  ImGui_config = release
   MapperEngine_config = release
   App_config = release
 
 else ifeq ($(config),dist)
   GLFW_config = dist
   Glad_config = dist
+  ImGui_config = dist
   MapperEngine_config = dist
   App_config = dist
 
@@ -30,11 +33,13 @@ else
   $(error "invalid configuration $(config)")
 endif
 
-PROJECTS := GLFW Glad MapperEngine App
+PROJECTS := GLFW Glad ImGui MapperEngine App
 
-.PHONY: all clean help $(PROJECTS) 
+.PHONY: all clean help $(PROJECTS) Dependencies
 
 all: $(PROJECTS)
+
+Dependencies: GLFW Glad ImGui
 
 GLFW:
 ifneq (,$(GLFW_config))
@@ -48,13 +53,19 @@ ifneq (,$(Glad_config))
 	@${MAKE} --no-print-directory -C MapperEngine/vendor/glad -f Makefile config=$(Glad_config)
 endif
 
-MapperEngine: GLFW Glad
+ImGui:
+ifneq (,$(ImGui_config))
+	@echo "==== Building ImGui ($(ImGui_config)) ===="
+	@${MAKE} --no-print-directory -C MapperEngine/vendor/imgui -f Makefile config=$(ImGui_config)
+endif
+
+MapperEngine: GLFW Glad ImGui
 ifneq (,$(MapperEngine_config))
 	@echo "==== Building MapperEngine ($(MapperEngine_config)) ===="
 	@${MAKE} --no-print-directory -C MapperEngine -f Makefile config=$(MapperEngine_config)
 endif
 
-App: GLFW Glad MapperEngine
+App: MapperEngine
 ifneq (,$(App_config))
 	@echo "==== Building App ($(App_config)) ===="
 	@${MAKE} --no-print-directory -C App -f Makefile config=$(App_config)
@@ -63,6 +74,7 @@ endif
 clean:
 	@${MAKE} --no-print-directory -C MapperEngine/vendor/GLFW -f Makefile clean
 	@${MAKE} --no-print-directory -C MapperEngine/vendor/glad -f Makefile clean
+	@${MAKE} --no-print-directory -C MapperEngine/vendor/imgui -f Makefile clean
 	@${MAKE} --no-print-directory -C MapperEngine -f Makefile clean
 	@${MAKE} --no-print-directory -C App -f Makefile clean
 
@@ -79,6 +91,7 @@ help:
 	@echo "   clean"
 	@echo "   GLFW"
 	@echo "   Glad"
+	@echo "   ImGui"
 	@echo "   MapperEngine"
 	@echo "   App"
 	@echo ""

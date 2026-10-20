@@ -22,7 +22,7 @@ RESCOMP = windres
 PCH = src/mppch.h
 PCH_PLACEHOLDER = $(OBJDIR)/$(notdir $(PCH))
 GCH = $(PCH_PLACEHOLDER).gch
-INCLUDES += -Isrc -Ivendor/spdlog/include -Ivendor/stb_image -Ivendor/GLFW/include -Ivendor/glm -Ivendor/glad/include
+INCLUDES += -Isrc -Ivendor/spdlog/include -Ivendor/stb_image -Ivendor/GLFW/include -Ivendor/glm -Ivendor/glad/include -Ivendor/imgui
 FORCE_INCLUDE +=
 ALL_CPPFLAGS += $(CPPFLAGS) -MD -MP $(DEFINES) $(INCLUDES)
 ALL_RESFLAGS += $(RESFLAGS) $(DEFINES) $(INCLUDES)
@@ -36,11 +36,11 @@ ifeq ($(config),debug)
 TARGETDIR = ../bin/Debug-windows-x86_64/MapperEngine
 TARGET = $(TARGETDIR)/MapperEngine.dll
 OBJDIR = ../bin-int/Debug-windows-x86_64/MapperEngine
-DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_BUILD_DLL -DMAPPER_FMT_DEFINE -DMAPPER_DEBUG -DMAPPER_ENABLE_ASSERTS
+DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_BUILD_DLL -DMAPPER_FMT_DEFINE -DMAPPER_DEBUG
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -g
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -g -std=c++20
-LIBS += vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib -lopengl32 -lgdi32 -luser32 -lkernel32
-LDDEPS += vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib
+LIBS += vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Debug-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
+LDDEPS += vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Debug-windows-x86_64/ImGui/ImGui.lib
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -shared -Wl,--out-implib="../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.lib"
 define POSTBUILDCMDS
 	@echo Running postbuild commands
@@ -55,8 +55,8 @@ OBJDIR = ../bin-int/Release-windows-x86_64/MapperEngine
 DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_BUILD_DLL -DMAPPER_FMT_DEFINE -DMAPPER_RELEASE
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
-LIBS += vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib -lopengl32 -lgdi32 -luser32 -lkernel32
-LDDEPS += vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib
+LIBS += vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Release-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
+LDDEPS += vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Release-windows-x86_64/ImGui/ImGui.lib
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -shared -Wl,--out-implib="../bin/Release-windows-x86_64/MapperEngine/MapperEngine.lib" -s
 define POSTBUILDCMDS
 	@echo Running postbuild commands
@@ -71,8 +71,8 @@ OBJDIR = ../bin-int/Dist-windows-x86_64/MapperEngine
 DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_BUILD_DLL -DMAPPER_FMT_DEFINE -DMAPPER_DIST
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
-LIBS += vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib -lopengl32 -lgdi32 -luser32 -lkernel32
-LDDEPS += vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib
+LIBS += vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Dist-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
+LDDEPS += vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Dist-windows-x86_64/ImGui/ImGui.lib
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -shared -Wl,--out-implib="../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.lib" -s
 define POSTBUILDCMDS
 	@echo Running postbuild commands
@@ -94,6 +94,8 @@ OBJECTS :=
 
 GENERATED += $(OBJDIR)/Application.o
 GENERATED += $(OBJDIR)/GLUtils.o
+GENERATED += $(OBJDIR)/ImGuiBuild.o
+GENERATED += $(OBJDIR)/ImGuiLayer.o
 GENERATED += $(OBJDIR)/Layer.o
 GENERATED += $(OBJDIR)/LayerStack.o
 GENERATED += $(OBJDIR)/Log.o
@@ -104,6 +106,8 @@ GENERATED += $(OBJDIR)/WindowsWindow.o
 GENERATED += $(OBJDIR)/stb_image.o
 OBJECTS += $(OBJDIR)/Application.o
 OBJECTS += $(OBJDIR)/GLUtils.o
+OBJECTS += $(OBJDIR)/ImGuiBuild.o
+OBJECTS += $(OBJDIR)/ImGuiLayer.o
 OBJECTS += $(OBJDIR)/Layer.o
 OBJECTS += $(OBJDIR)/LayerStack.o
 OBJECTS += $(OBJDIR)/Log.o
@@ -176,6 +180,12 @@ endif
 # #############################################
 
 $(OBJDIR)/Application.o: src/MapperEngine/Application.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/ImGuiBuild.o: src/MapperEngine/ImGui/ImGuiBuild.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/ImGuiLayer.o: src/MapperEngine/ImGui/ImGuiLayer.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/Layer.o: src/MapperEngine/Layer.cpp

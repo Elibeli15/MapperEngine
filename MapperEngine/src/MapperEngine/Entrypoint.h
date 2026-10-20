@@ -2,7 +2,7 @@
 
 #ifdef MAPPER_PLATFORM_WINDOWS
 
-extern MapperEngine::Application* MapperEngine::CreateApplication();
+extern MapperEngine::Application* MapperEngine::CreateApplication(MapperEngine::ApplicationCommandLineArgs args);
 
 int main(int argc, char** argv)
 {
@@ -15,7 +15,14 @@ int main(int argc, char** argv)
 	MapperEngine::Application application(appSpec);
 	application.Run();
 	*/
-	auto app = MapperEngine::CreateApplication();
+
+	MapperEngine::Log::Init();
+	MAPPER_CORE_WARN("Logger Initialized!");
+
+	MapperEngine::ApplicationCommandLineArgs args;
+	args.Count = argc;
+	args.Args = argv;
+	auto app = MapperEngine::CreateApplication(args);
 	app->Run();
 	delete app;
 }

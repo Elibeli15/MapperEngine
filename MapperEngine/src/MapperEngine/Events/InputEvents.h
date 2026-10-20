@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Event.h"
+#include "MapperEngine/KeyCodes.h"
 
 namespace MapperEngine {
 
@@ -11,20 +12,20 @@ namespace MapperEngine {
 	class MAPPER_API KeyEvent : public Event
 	{
 	public:
-		inline int GetKeyCode() const { return m_KeyCode; }
+		inline KeyCode GetKeyCode() const { return m_KeyCode; }
 
 		EVENT_CLASS_CATEGORY(EventCategoryKeyboard | EventCategoryInput)
 	protected:
 		KeyEvent(int keycode)
 			: m_KeyCode(keycode) {}
 
-		int m_KeyCode;
+		KeyCode m_KeyCode;
 	};
 
 	class MAPPER_API KeyPressedEvent : public KeyEvent
 	{
 	public:
-		KeyPressedEvent(int keycode, bool isRepeat)
+		KeyPressedEvent(const KeyCode keycode, bool isRepeat)
 			: KeyEvent(keycode), m_IsRepeat(isRepeat) {}
 
 		inline bool IsRepeat() const { return m_IsRepeat; }
@@ -42,7 +43,7 @@ namespace MapperEngine {
 	class MAPPER_API KeyReleasedEvent : public KeyEvent
 	{
 	public:
-		KeyReleasedEvent(int keycode)
+		KeyReleasedEvent(const KeyCode keycode)
 			: KeyEvent(keycode) {}
 
 		std::string ToString() const override
@@ -51,6 +52,20 @@ namespace MapperEngine {
 		}
 
 		EVENT_CLASS_TYPE(KeyReleased)
+	};
+
+	class MAPPER_API KeyTypedEvent : public KeyEvent
+	{
+	public:
+		KeyTypedEvent(const KeyCode keycode)
+			: KeyEvent(keycode) {}
+
+		std::string ToString() const override
+		{
+			return std::format("KeyTypedEvent: {}", m_KeyCode);
+		}
+
+		EVENT_CLASS_TYPE(KeyTyped)
 	};
 
 	//

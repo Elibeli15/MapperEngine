@@ -8,25 +8,28 @@
 
 namespace MapperEngine
 {
-
-#define BIND_EVENT_FN(x) std::bind(&Application::x, this, std::placeholders::_1)
-
-	static Application* s_Application = nullptr;
+	Application* Application::s_Application = nullptr;
 
 	Application::Application(const ApplicationSpecification& specification)
 		: m_Specification(specification)
 	{
+		MAPPER_CORE_ASSERT(!s_Application, "Application already exists!");
 		s_Application = this;
 
 		// Set window title to app name if empty
-		if (m_Specification.WindowSpec.Title.empty())
-			m_Specification.WindowSpec.Title = m_Specification.Name;
+		if (!m_Specification.WorkingDirectory.empty())
+			std::filesystem::current_path(m_Specification.WorkingDirectory);
 
-		m_Window = std::unique_ptr<Window>(Window::Create(m_Specification.WindowSpec));
-		//m_Window->SetEventCallback([this](Event& event) { RaiseEvent(event); });
-		m_Window->SetEventCallback([this](Event& event) { QueueEvent(event); });
+		m_Window = std::unique_ptr<Window>(Window::Create());
+		m_Window->SetEventCallback(MAPPER_BIND_EVENT_FN(Application::OnEvent));
 
+		MAPPER_CORE_INFO("Initializing Renderer MessageCallback!");
 		Renderer::Utils::InitOpenGLDebugMessageCallback();
+		MAPPER_CORE_INFO("Initialized Renderer MessageCallback!");
+
+		GLFWwindow* current = glfwGetCurrentContext();
+		if (current == nullptr)
+			MAPPER_CORE_ERROR("Current context is null!");
 	}
 
 	Application::~Application()
@@ -40,14 +43,30 @@ namespace MapperEngine
 
 	void Application::PushLayer(Layer* layer)
 	{
+		MAPPER_CORE_INFO("Pushing Layer: {0}", layer->GetName());
 		m_LayerStack.PushLayer(layer);
 		layer->OnAttach();
 	}
 
 	void Application::PushOverlay(Layer* layer)
 	{
+		MAPPER_CORE_INFO("Pushing Overlay: {0}", layer->GetName());
 		m_LayerStack.PushOverlay(layer);
 		layer->OnAttach();
+	}
+	
+	void Application::Stop()
+	{
+		m_Running = false;
+	}
+
+	void Application::OnEvent(Event& e)
+	{
+		EventDispatcher dispatcher(e);
+		dispatcher.Dispatch<MapperEngine::WindowCloseEvent>(MAPPER_BIND_EVENT_FN(Application::OnWindowClose));
+		dispatcher.Dispatch<MapperEngine::WindowResizeEvent>(MAPPER_BIND_EVENT_FN(Application::OnWindowResize));
+
+		QueueEvent(e);
 	}
 
 	void Application::Run()
@@ -73,6 +92,9 @@ namespace MapperEngine
 			float currentTime = GetTime();
 			float timestep = glm::clamp(currentTime - lastTime, 0.001f, 0.1f);
 			lastTime = currentTime;
+
+			//Temporary:
+			glClear(GL_COLOR_BUFFER_BIT);
 
 			// Main layer update here
 			for (Layer* layer : m_LayerStack)
@@ -112,6 +134,22 @@ namespace MapperEngine
 		}
 	}
 
+	bool Application::OnWindowClose(WindowCloseEvent& e)
+	{
+		m_Running = false;
+		return true;
+	}
+    
+	bool Application::OnWindowResize(WindowResizeEvent& e)
+	{
+		return false;
+	}
+
+		float Application::GetTime()
+	{
+		return (float)glfwGetTime();
+	}
+
 	void Application::DispatchEvents()
 	{
 		auto& eventStack = m_EventStack;
@@ -125,11 +163,6 @@ namespace MapperEngine
 		}
 	}
 
-	void Application::Stop()
-	{
-		m_Running = false;
-	}
-
 	void Application::RaiseEvent(Event& event)
 	{
 		for (auto layer = m_LayerStack.end(); layer != m_LayerStack.begin(); )
@@ -138,23 +171,7 @@ namespace MapperEngine
 			if (event.IsHandled())
 				break;
 		}
-		MAPPER_CORE_TRACE("{}", event.ToString());
-	}
-
-	glm::vec2 Application::GetFramebufferSize() const
-	{
-		return m_Window->GetFramebufferSize();
-	}
-
-	Application& Application::Get()
-	{
-		assert(s_Application);
-		return *s_Application;
-	}
-
-	float Application::GetTime()
-	{
-		return (float)glfwGetTime();
+		//MAPPER_CORE_TRACE("{}", event.ToString());
 	}
 
 	void Application::TransitionLayers(std::function<void(Layer* activeLayer, std::unique_ptr<Layer> toLayer)> func)

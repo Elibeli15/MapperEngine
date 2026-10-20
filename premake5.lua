@@ -15,9 +15,14 @@ IncludeDir = {}
 IncludeDir["GLFW"] = "MapperEngine/vendor/GLFW/include"
 IncludeDir["glm"] = "MapperEngine/vendor/glm"
 IncludeDir["Glad"] = "MapperEngine/vendor/glad/include"
+IncludeDir["ImGui"] = "MapperEngine/vendor/imgui"
 
-include "MapperEngine/vendor/GLFW"
-include "MapperEngine/vendor/glad"
+group "Dependencies"
+        include "MapperEngine/vendor/GLFW"
+        include "MapperEngine/vendor/glad"
+        include "MapperEngine/vendor/imgui"
+
+group ""
 
 project "MapperEngine"
     location "MapperEngine"
@@ -46,13 +51,15 @@ project "MapperEngine"
         "%{prj.name}/vendor/stb_image",
         "%{IncludeDir.GLFW}",
         "%{IncludeDir.glm}",
-        "%{IncludeDir.Glad}"
+        "%{IncludeDir.Glad}",
+        "%{IncludeDir.ImGui}"
     }
 
     links
     {
         "GLFW",
         "Glad",
+        "ImGui",
         "opengl32",
         "gdi32",
         "user32",
@@ -61,7 +68,7 @@ project "MapperEngine"
 
     filter "system:windows"
         cppdialect "C++20"
-        staticruntime "On"
+        staticruntime "Off"
         systemversion "latest"
 
         defines
@@ -83,12 +90,13 @@ project "MapperEngine"
             'cp -f "%{wks.location}/bin/' .. outputdir .. '/MapperEngine/MapperEngine.dll" "%{wks.location}/bin/' .. outputdir .. '/App/"'
         }
 
+        --postbuildcommands
+        --{
+        --    ("{COPY} %{cfg.buildtarget.relpath} \"../bin/" .. outputdir .. "/App\"")
+        --}
+
     filter "configurations:Debug"
-        defines
-        {
-            "MAPPER_DEBUG",
-            "MAPPER_ENABLE_ASSERTS"
-        }    
+        defines "MAPPER_DEBUG"
         runtime "Debug"
         symbols "On"
 
@@ -111,12 +119,16 @@ project "App"
     targetdir ("bin/" .. outputdir .. "/%{prj.name}")
     objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
 
+    --files
+    --{
+    --    "%{prj.name}/src/**.h",
+    --    "%{prj.name}/src/**.cpp",
+	--	"%{prj.name}/vendor/glm/glm/**.hpp",
+	--	"%{prj.name}/vendor/glm/glm/**.inl"
+    --}
     files
     {
-        "%{prj.name}/src/**.h",
-        "%{prj.name}/src/**.cpp",
-		"%{prj.name}/vendor/glm/glm/**.hpp",
-		"%{prj.name}/vendor/glm/glm/**.inl"
+        "%{prj.name}/src/Main.cpp",
     }
 
     includedirs
@@ -130,21 +142,40 @@ project "App"
 
     links
     {
-        "GLFW",
-        "Glad",
-        "opengl32",
         "MapperEngine"
     }
 
-
-    filter "system:windows"
+    filter { "system:windows", "action:gmake" }
+        linkoptions { "-mconsole" }
         cppdialect "C++20"
-        staticruntime "On"
+        staticruntime "Off"
         systemversion "latest"
 
         defines
         {
             "MAPPER_PLATFORM_WINDOWS"
+        }
+
+        --postbuildcommands
+        --{
+        --    'cp -rn "%{wks.location}/App/Shaders" "%{wks.location}/bin/' .. outputdir .. '/App/"',
+        --    'cp -rn "%{wks.location}/App/Textures" "%{wks.location}/bin/' .. outputdir .. '/App/"'
+        --}
+
+    filter "system:windows"
+        cppdialect "C++20"
+        staticruntime "Off"
+        systemversion "latest"
+
+        defines
+        {
+            "MAPPER_PLATFORM_WINDOWS"
+        }
+
+        postbuildcommands
+        {
+            'cp -rn "%{wks.location}/App/Shaders" "%{wks.location}/bin/' .. outputdir .. '/App/"',
+            'cp -rn "%{wks.location}/App/Textures" "%{wks.location}/bin/' .. outputdir .. '/App/"'
         }
 
     filter "configurations:Debug"

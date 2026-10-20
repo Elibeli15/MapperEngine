@@ -28,8 +28,6 @@ define PREBUILDCMDS
 endef
 define PRELINKCMDS
 endef
-define POSTBUILDCMDS
-endef
 
 ifeq ($(config),debug)
 TARGETDIR = ../bin/Debug-windows-x86_64/App
@@ -38,9 +36,14 @@ OBJDIR = ../bin-int/Debug-windows-x86_64/App
 DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_DEBUG
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -g
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -g -std=c++20
-LIBS += ../MapperEngine/vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib ../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.lib -lopengl32
-LDDEPS += ../MapperEngine/vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib ../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.lib
+LIBS += ../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.lib
+LDDEPS += ../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.lib
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64
+define POSTBUILDCMDS
+	@echo Running postbuild commands
+	cp -rn "../App/Shaders" "../bin/Debug-windows-x86_64/App/"
+	cp -rn "../App/Textures" "../bin/Debug-windows-x86_64/App/"
+endef
 
 else ifeq ($(config),release)
 TARGETDIR = ../bin/Release-windows-x86_64/App
@@ -49,9 +52,14 @@ OBJDIR = ../bin-int/Release-windows-x86_64/App
 DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_RELEASE
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
-LIBS += ../MapperEngine/vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib ../bin/Release-windows-x86_64/MapperEngine/MapperEngine.lib -lopengl32
-LDDEPS += ../MapperEngine/vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib ../bin/Release-windows-x86_64/MapperEngine/MapperEngine.lib
+LIBS += ../bin/Release-windows-x86_64/MapperEngine/MapperEngine.lib
+LDDEPS += ../bin/Release-windows-x86_64/MapperEngine/MapperEngine.lib
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
+define POSTBUILDCMDS
+	@echo Running postbuild commands
+	cp -rn "../App/Shaders" "../bin/Release-windows-x86_64/App/"
+	cp -rn "../App/Textures" "../bin/Release-windows-x86_64/App/"
+endef
 
 else ifeq ($(config),dist)
 TARGETDIR = ../bin/Dist-windows-x86_64/App
@@ -60,9 +68,14 @@ OBJDIR = ../bin-int/Dist-windows-x86_64/App
 DEFINES += -DMAPPER_PLATFORM_WINDOWS -DMAPPER_DIST
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
-LIBS += ../MapperEngine/vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib ../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.lib -lopengl32
-LDDEPS += ../MapperEngine/vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib ../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.lib
+LIBS += ../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.lib
+LDDEPS += ../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.lib
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
+define POSTBUILDCMDS
+	@echo Running postbuild commands
+	cp -rn "../App/Shaders" "../bin/Dist-windows-x86_64/App/"
+	cp -rn "../App/Textures" "../bin/Dist-windows-x86_64/App/"
+endef
 
 endif
 
@@ -76,14 +89,8 @@ endif
 GENERATED :=
 OBJECTS :=
 
-GENERATED += $(OBJDIR)/AppLayer.o
 GENERATED += $(OBJDIR)/Main.o
-GENERATED += $(OBJDIR)/OverlayLayer.o
-GENERATED += $(OBJDIR)/VoidLayer.o
-OBJECTS += $(OBJDIR)/AppLayer.o
 OBJECTS += $(OBJDIR)/Main.o
-OBJECTS += $(OBJDIR)/OverlayLayer.o
-OBJECTS += $(OBJDIR)/VoidLayer.o
 
 # Rules
 # #############################################
@@ -147,16 +154,7 @@ endif
 # File Rules
 # #############################################
 
-$(OBJDIR)/AppLayer.o: src/AppLayer.cpp
-	@echo "$(notdir $<)"
-	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/Main.o: src/Main.cpp
-	@echo "$(notdir $<)"
-	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/OverlayLayer.o: src/OverlayLayer.cpp
-	@echo "$(notdir $<)"
-	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/VoidLayer.o: src/VoidLayer.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 

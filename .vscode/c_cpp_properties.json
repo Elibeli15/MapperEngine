@@ -5,7 +5,9 @@
             "includePath": [
                 "${workspaceFolder}/**",
                 "${workspaceFolder}/MapperEngine/vendor/**",
+                "${workspaceFolder}/MapperEngine/vendor/imgui/**",
                 "${workspaceFolder}/MapperEngine/vendor/glad/include/**",
+                "${workspaceFolder}/MapperEngine/src/MapperEngine/Events/**",
                 "${workspaceFolder}/MapperEngine/src/**"
             ],
             "defines": [

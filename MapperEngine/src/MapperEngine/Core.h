@@ -10,6 +10,10 @@
     #error MapperEngine only supports Windows!
 #endif
 
+#ifdef MAPPER_DEBUG
+    #define MAPPER_ENABLE_ASSERTS
+#endif
+
 #ifdef MAPPER_ENABLE_ASSERTS
     #define MAPPER_ASSERT(x, ...) { if(!(x)) { MAPPER_ERROR("Assertion Failed: {0}", __VA_ARGS__); __debugbreak(); } }
     #define MAPPER_CORE_ASSERT(x, ...) { if(!(x)) { MAPPER_CORE_ERROR("Assertion Failed: {0}", __VA_ARGS__); __debugbreak(); } }
@@ -19,3 +23,5 @@
 #endif
 
 #define BIT(x) (1 << x)
+
+#define MAPPER_BIND_EVENT_FN(fn) std::bind(&fn, this, std::placeholders::_1)

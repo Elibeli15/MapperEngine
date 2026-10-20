@@ -1,29 +1,48 @@
 #include <MapperGameEngine.h>
 
-#include "AppLayer.h"
-#include "OverlayLayer.h"
+class ExampleLayer : public MapperEngine::Layer
+{
+public:
+	ExampleLayer()
+		:Layer("Example")
+	{
+
+	}
+
+	void OnUpdate(float dt) override
+	{
+		//MAPPER_INFO("AxampleLayer::Update");
+	}
+
+	void OnEvent(MapperEngine::Event& e)
+	{
+		//if (e.IsInCategory(MapperEngine::EventCategoryMouseButton) || e.IsInCategory(MapperEngine::EventCategoryKeyboard))
+		//	MAPPER_TRACE("Event: {0}", e.ToString());
+	}
+};
 
 class App : public MapperEngine::Application
 {
 public:
-	App(const MapperEngine::ApplicationSpecification& specification)
+
+	App()
 	{
-		PushLayer(new AppLayer());
-		PushLayer(new OverlayLayer());
-		
+		MAPPER_INFO("Pushing Layers!");
+		PushLayer(new ExampleLayer());
+		PushOverlay(new MapperEngine::ImGuiLayer());
+		MAPPER_INFO("Done Pushing Layers!");
 	}
 
 	~App()
 	{
-
 	}
 };
 
-MapperEngine::Application* MapperEngine::CreateApplication()
+MapperEngine::Application* MapperEngine::CreateApplication(MapperEngine::ApplicationCommandLineArgs spec)
 {
+	MAPPER_INFO("Application Creation!");
 	MapperEngine::ApplicationSpecification appSpec;
 	appSpec.Name = "Architecture";
-	appSpec.WindowSpec.Width = 1920;
-	appSpec.WindowSpec.Height = 1080;
-	return new App(appSpec);
+	appSpec.CommandLineArgs = spec;
+	return new App();
 }
