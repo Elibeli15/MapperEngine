@@ -11,8 +11,8 @@ namespace MapperEngine
     {
         switch (Renderer::GetAPI())
         {
-        case RendererAPI::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
-        case RendererAPI::OpenGL:   return new OpenGLVertexBuffer(vertices, size);
+        case RendererAPI::API::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
+        case RendererAPI::API::OpenGL:   return new OpenGLVertexBuffer(vertices, size);
         }
 
         MAPPER_CORE_ASSERT(false, "Unknown RendererAPI!");
@@ -23,8 +23,8 @@ namespace MapperEngine
     {
         switch (Renderer::GetAPI())
         {
-        case RendererAPI::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
-        case RendererAPI::OpenGL:   return new OpenGLIndexBuffer(indices, count);
+        case RendererAPI::API::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
+        case RendererAPI::API::OpenGL:   return new OpenGLIndexBuffer(indices, count);
         }
 
         MAPPER_CORE_ASSERT(false, "Unknown RendererAPI!");

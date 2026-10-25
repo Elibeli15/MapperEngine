@@ -4,7 +4,8 @@
 #include "Events/WindowEvents.h"
 #include "Input.h"
 
-#include <glad/glad.h>
+#include "Renderer/Renderer.h"
+
 #include <GLFW/glfw3.h>
 
 #include <glm/glm.hpp>
@@ -14,7 +15,7 @@ namespace MapperEngine
 	Application* Application::s_Application = nullptr;
 
 	Application::Application(const ApplicationSpecification& specification)
-		: m_Specification(specification)
+		: m_Specification(specification), m_Camera(-1.0f, 1.0f, -1.0f, 1.0f)
 	{
 		MAPPER_CORE_ASSERT(!s_Application, "Application already exists!");
 		s_Application = this;
@@ -53,12 +54,14 @@ namespace MapperEngine
 			#version 330 core
 			layout(location = 0) in vec3 a_Position;
 
+			uniform mat4 u_ViewProjection;
+
 			out vec3 v_Position;
 
 			void main()
 			{
 				v_Position = a_Position;
-				gl_Position = vec4(a_Position, 1.0);
+				gl_Position = u_ViewProjection * vec4(a_Position, 1.0);
 			}
 		
 		)";
@@ -140,13 +143,14 @@ namespace MapperEngine
 			float timestep = glm::clamp(currentTime - lastTime, 0.001f, 0.1f);
 			lastTime = currentTime;
 
-			//Temporary:
-			glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
-			glClear(GL_COLOR_BUFFER_BIT);
+			RenderCommand::SetClearColor({0.1f, 0.1f, 0.1f, 1.0f});
+			RenderCommand::Clear();
 
-			m_Shader->Bind();
-			m_VertexArray->Bind();
-			glDrawElements(GL_TRIANGLES, m_IndexBuffer->GetCount(), GL_UNSIGNED_INT, nullptr);
+			Renderer::BeginScene(m_Camera);
+
+			Renderer::Submit(m_Shader, m_VertexArray);
+			
+			Renderer::EndScene();
 
 			// Main layer update here
 			for (Layer* layer : m_LayerStack)
