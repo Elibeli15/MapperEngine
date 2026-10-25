@@ -2,6 +2,8 @@
 
 #include "WindowsWindow.h"
 
+#include "Platform/OpenGL/OpenGLContext.h"
+
 #include <stdexcept>
 
 namespace MapperEngine {
@@ -66,26 +68,11 @@ namespace MapperEngine {
 		{
             MAPPER_CORE_ERROR("Failed to create GLFW window!\n");
 			assert(false);
-            throw std::runtime_error("Failed to create GLFW window");
 		}
         MAPPER_CORE_INFO("Initialized GLFW window");
 
-        glfwMakeContextCurrent(m_Window);
-        
-        if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress)))
-        {
-            MAPPER_CORE_ERROR("Failed to load OpenGL functions!");
-            assert(false);
-            glfwDestroyWindow(m_Window);
-            m_Window = nullptr;
-            throw std::runtime_error("Failed to load OpenGL functions; check that the context is current");
-        }
-        if (!GLAD_GL_VERSION_4_5)
-        {
-            glfwDestroyWindow(m_Window);
-            m_Window = nullptr;
-            throw std::runtime_error("This renderer requires OpenGL 4.5 or newer");
-        }
+        m_Context = new OpenGLContext(m_Window);
+        m_Context->Init();
 
         glfwSetWindowUserPointer(m_Window, &m_Data);
         SetVSync(m_Data.VSync);
@@ -212,7 +199,8 @@ namespace MapperEngine {
 
     void WindowsWindow::OnUpdate()
     {
-        glfwSwapBuffers(m_Window);
+        glfwPollEvents();
+        m_Context->SwapBuffers();
     }
 
     void WindowsWindow::SetVSync(bool enabled)

@@ -1,10 +1,10 @@
 #include "mppch.h"
 #include "Application.h"
 
-#include "Renderer/GLUtils.h"
 #include "Events/WindowEvents.h"
 #include "Input.h"
 
+#include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
 #include <glm/glm.hpp>
@@ -29,8 +29,54 @@ namespace MapperEngine
 		m_ImGuiLayer = new ImGuiLayer();
 		PushOverlay(m_ImGuiLayer);
 
-		Renderer::Utils::InitOpenGLDebugMessageCallback();
-		MAPPER_CORE_INFO("Initialized Renderer MessageCallback!");
+		m_VertexArray.reset(VertexArray::Create());
+
+		float vertices[3 * 3] = {
+			-0.5f, -0.5f, 0.0f,
+			 0.5f, -0.5f, 0.0f,
+			 0.0f,  0.5f, 0.0f
+		};
+
+		m_VertexBuffer.reset(VertexBuffer::Create(vertices, sizeof(vertices)));
+		BufferLayout layout = {
+			{ ShaderDataType::Float3, "a_position" }
+		};
+
+		m_VertexBuffer->SetLayout(layout);
+		m_VertexArray->AddVertexBuffer(m_VertexBuffer);
+
+		uint32_t indices[3] = { 0, 1, 2 };
+		m_IndexBuffer.reset(IndexBuffer::Create(indices, 3));
+		m_VertexArray->SetIndexBuffer(m_IndexBuffer);
+
+		std::string vertexSrc = R"(
+			#version 330 core
+			layout(location = 0) in vec3 a_Position;
+
+			out vec3 v_Position;
+
+			void main()
+			{
+				v_Position = a_Position;
+				gl_Position = vec4(a_Position, 1.0);
+			}
+		
+		)";
+		
+		std::string fragmentSrc = R"(
+			#version 330 core
+
+			out vec4 color;
+			in vec3 v_Position;
+
+			void main()
+			{
+				color = vec4(v_Position + 0.5, 1.0);
+			}
+		
+		)";
+
+		m_Shader.reset(new Shader(vertexSrc, fragmentSrc));
 	}
 
 	Application::~Application()
@@ -95,7 +141,12 @@ namespace MapperEngine
 			lastTime = currentTime;
 
 			//Temporary:
+			glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
 			glClear(GL_COLOR_BUFFER_BIT);
+
+			m_Shader->Bind();
+			m_VertexArray->Bind();
+			glDrawElements(GL_TRIANGLES, m_IndexBuffer->GetCount(), GL_UNSIGNED_INT, nullptr);
 
 			// Main layer update here
 			for (Layer* layer : m_LayerStack)

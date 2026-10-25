@@ -4,9 +4,8 @@
 #include "MapperEngine/Events/Event.h"
 #include "MapperEngine/Events/WindowEvents.h"
 #include "MapperEngine/Events/InputEvents.h"
+#include "MapperEngine/Renderer/GraphicsContext.h"
 
-// TEMPORARY
-#include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
 namespace MapperEngine {
@@ -39,6 +38,7 @@ namespace MapperEngine {
         virtual void Shutdown();
     private:
         GLFWwindow* m_Window;
+        GraphicsContext* m_Context;
 
         struct WindowData
         {

@@ -1,0 +1,34 @@
+#include "mppch.h"
+#include "Buffer.h"
+
+#include "Renderer.h"
+
+#include "Platform/OpenGL/OpenGLBuffer.h"
+
+namespace MapperEngine
+{
+    VertexBuffer* VertexBuffer::Create(float* vertices, uint32_t size)
+    {
+        switch (Renderer::GetAPI())
+        {
+        case RendererAPI::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
+        case RendererAPI::OpenGL:   return new OpenGLVertexBuffer(vertices, size);
+        }
+
+        MAPPER_CORE_ASSERT(false, "Unknown RendererAPI!");
+        return nullptr;
+    }
+
+    IndexBuffer* IndexBuffer::Create(uint32_t* indices, uint32_t count)
+    {
+        switch (Renderer::GetAPI())
+        {
+        case RendererAPI::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
+        case RendererAPI::OpenGL:   return new OpenGLIndexBuffer(indices, count);
+        }
+
+        MAPPER_CORE_ASSERT(false, "Unknown RendererAPI!");
+        return nullptr;
+    }
+
+}

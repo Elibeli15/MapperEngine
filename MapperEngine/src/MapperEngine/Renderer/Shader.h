@@ -1,14 +1,18 @@
 #pragma once
 
-#include "MapperEngine/Core.h"
-#include "mppch.h"
+#include <string>
 
-namespace Renderer {
+namespace MapperEngine
+{
+    class Shader
+    {
+    public:
+        Shader(const std::string& vertexSrc, const std::string& fragmentSrc);
+        ~Shader();
 
-	uint32_t CreateComputeShader(const std::filesystem::path& path);
-	uint32_t ReloadComputeShader(uint32_t shaderHandle, const std::filesystem::path& path);
-
-	uint32_t CreateGraphicsShader(const std::filesystem::path& vertexPath, const std::filesystem::path& fragmentPath);
-	uint32_t ReloadGraphicsShader(uint32_t shaderHandle, const std::filesystem::path& vertexPath, const std::filesystem::path& fragmentPath);
-
+        void Bind();
+        void Unbind();
+    private:
+        uint32_t m_RendererID;
+    };
 }

@@ -9,6 +9,10 @@
 
 #include "ImGui/ImGuiLayer.h"
 
+#include "Renderer/Shader.h"
+#include "Renderer/Buffer.h"
+#include "Renderer/VertexArray.h"
+
 int main(int argc, char** argv);
 
 namespace MapperEngine
@@ -116,6 +120,12 @@ namespace MapperEngine
     private:
         static Application* s_Application;
         friend int ::main(int argc, char** argv);
+
+        //Temp:
+        std::shared_ptr<Shader> m_Shader;
+        std::shared_ptr<VertexArray> m_VertexArray;
+        std::shared_ptr<VertexBuffer> m_VertexBuffer;
+        std::shared_ptr<IndexBuffer> m_IndexBuffer;
     };
 
     Application* CreateApplication(ApplicationCommandLineArgs args = ApplicationCommandLineArgs());
