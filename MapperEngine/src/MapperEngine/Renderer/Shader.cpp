@@ -1,118 +1,71 @@
 #include "mppch.h"
 #include "Shader.h"
 
-#include <glad/glad.h>
+#include "Renderer.h"
 
-#include <glm/gtc/type_ptr.hpp>
+#include "Platform/OpenGL/OpenGLShader.h"
 
 namespace MapperEngine
 {
-    Shader::Shader(const std::string& vertexSrc, const std::string& fragmentSrc)
+    Ref<Shader> Shader::Create(const std::string& filepath)
     {
-		// Vertex shader
+        switch (Renderer::GetAPI())
+        {
+            case RendererAPI::API::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
+            case RendererAPI::API::OpenGL:   return std::make_shared<OpenGLShader>(filepath);
+        }
 
-		GLuint vertexShaderHandle = glCreateShader(GL_VERTEX_SHADER);
-
-		const GLchar* source = vertexSrc.c_str();
-		glShaderSource(vertexShaderHandle, 1, &source, 0);
-
-		glCompileShader(vertexShaderHandle);
-
-		GLint isCompiled = 0;
-		glGetShaderiv(vertexShaderHandle, GL_COMPILE_STATUS, &isCompiled);
-		if (isCompiled == GL_FALSE)
-		{
-			GLint maxLength = 0;
-			glGetShaderiv(vertexShaderHandle, GL_INFO_LOG_LENGTH, &maxLength);
-
-			std::vector<GLchar> infoLog(maxLength);
-			glGetShaderInfoLog(vertexShaderHandle, maxLength, &maxLength, &infoLog[0]);
-
-			//std::cerr << infoLog.data() << std::endl;
-            MAPPER_CORE_ERROR("{0}", infoLog.data());
-            MAPPER_CORE_ASSERT(false, "Vertex Shader compilation failed!");
-
-			glDeleteShader(vertexShaderHandle);
-			return;
-		}
-
-		// Fragment shader
-
-		GLuint fragmentShaderHandle = glCreateShader(GL_FRAGMENT_SHADER);
-
-		source = fragmentSrc.c_str();
-		glShaderSource(fragmentShaderHandle, 1, &source, 0);
-
-		glCompileShader(fragmentShaderHandle);
-
-		isCompiled = 0;
-		glGetShaderiv(fragmentShaderHandle, GL_COMPILE_STATUS, &isCompiled);
-		if (isCompiled == GL_FALSE)
-		{
-			GLint maxLength = 0;
-			glGetShaderiv(fragmentShaderHandle, GL_INFO_LOG_LENGTH, &maxLength);
-
-			std::vector<GLchar> infoLog(maxLength);
-			glGetShaderInfoLog(fragmentShaderHandle, maxLength, &maxLength, &infoLog[0]);
-
-			MAPPER_CORE_ERROR("{0}", infoLog.data());
-            MAPPER_CORE_ASSERT(false, "Fragment Shader compilation failed!");
-
-            glDeleteShader(vertexShaderHandle);
-			glDeleteShader(fragmentShaderHandle);
-            return;
-		}
-
-		// Program linking
-
-        m_RendererID = glCreateProgram();
-		GLuint program = m_RendererID;
-		glAttachShader(program, vertexShaderHandle);
-		glAttachShader(program, fragmentShaderHandle);
-		glLinkProgram(program);
-
-		GLint isLinked = 0;
-		glGetProgramiv(program, GL_LINK_STATUS, (int*)&isLinked);
-		if (isLinked == GL_FALSE)
-		{
-			GLint maxLength = 0;
-			glGetProgramiv(program, GL_INFO_LOG_LENGTH, &maxLength);
-
-			std::vector<GLchar> infoLog(maxLength);
-			glGetProgramInfoLog(program, maxLength, &maxLength, &infoLog[0]);
-
-			MAPPER_CORE_ERROR("{0}", infoLog.data());
-            MAPPER_CORE_ASSERT(false, "Shader link failure!");
-
-			glDeleteProgram(program);
-			glDeleteShader(vertexShaderHandle);
-			glDeleteShader(fragmentShaderHandle);
-			return;
-		}
-
-		glDetachShader(program, vertexShaderHandle);
-		glDetachShader(program, fragmentShaderHandle);
+        MAPPER_CORE_ASSERT(false, "Unknown RendererAPI!");
+        return nullptr;
     }
 
-    Shader::~Shader()
+    Ref<Shader> Shader::Create(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc)
     {
-        glDeleteProgram(m_RendererID);
+        switch (Renderer::GetAPI())
+        {
+        case RendererAPI::API::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
+        case RendererAPI::API::OpenGL:   return std::make_shared<OpenGLShader>(name, vertexSrc, fragmentSrc);
+        }
+
+        MAPPER_CORE_ASSERT(false, "Unknown RendererAPI!");
+        return nullptr;
     }
 
-    void Shader::Bind()
+    void ShaderLibrary::Add(const std::string& name, const Ref<Shader>& shader)
     {
-        glUseProgram(m_RendererID);
+        MAPPER_CORE_ASSERT(!Exists(name), "Shader already exists!");
+        m_Shaders[name] = shader;
+    }
+    
+    void ShaderLibrary::Add(const Ref<Shader>& shader)
+    {
+        auto& name = shader->GetName();
+        Add(name, shader);
+    }
+    
+    Ref<Shader> ShaderLibrary::Load(const std::string& filepath)
+    {
+        auto shader = Shader::Create(filepath);
+        Add(shader);
+        return shader;
+    }
+    
+    Ref<Shader> ShaderLibrary::Load(const std::string& name, const std::string& filepath)
+    {
+        auto shader = Shader::Create(filepath);
+        Add(name, shader);
+        return shader;
     }
 
-    void Shader::Unbind()
+    Ref<Shader> ShaderLibrary::Get(const std::string& name)
     {
-        glUseProgram(0);
+        MAPPER_CORE_ASSERT(Exists(name), "Shader not found!");
+        return m_Shaders[name];
     }
 
-	void Shader::UploadUniformMat4(const std::string& name, const glm::mat4& matrix)
-	{
-		GLint location = glGetUniformLocation(m_RendererID, name.c_str());
-		glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(matrix));
-	}
+    bool ShaderLibrary::Exists(const std::string& name) const
+    {
+        return m_Shaders.find(name) != m_Shaders.end();
+    }
 
 }

@@ -13,9 +13,10 @@ outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 --Include directories relative to root folder (solution directory)
 IncludeDir = {}
 IncludeDir["GLFW"] = "MapperEngine/vendor/GLFW/include"
-IncludeDir["glm"] = "MapperEngine/vendor/glm"
 IncludeDir["Glad"] = "MapperEngine/vendor/glad/include"
 IncludeDir["ImGui"] = "MapperEngine/vendor/imgui"
+IncludeDir["glm"] = "MapperEngine/vendor/glm"
+IncludeDir["stb_image"] = "MapperEngine/vendor/stb_image"
 
 group "Dependencies"
         include "MapperEngine/vendor/GLFW"
@@ -58,6 +59,7 @@ project "MapperEngine"
         "%{prj.name}/vendor/stb_image",
         "%{IncludeDir.GLFW}",
         "%{IncludeDir.glm}",
+        "%{IncludeDir.stb_image}",
         "%{IncludeDir.Glad}",
         "%{IncludeDir.ImGui}"
     }
@@ -162,11 +164,10 @@ project "App"
             "MAPPER_PLATFORM_WINDOWS"
         }
 
-        --postbuildcommands
-        --{
-        --    'cp -rn "%{wks.location}/App/Shaders" "%{wks.location}/bin/' .. outputdir .. '/App/"',
-        --    'cp -rn "%{wks.location}/App/Textures" "%{wks.location}/bin/' .. outputdir .. '/App/"'
-        --}
+        postbuildcommands
+        {
+            'cp -rn "%{wks.location}/App/assets" "%{wks.location}/bin/' .. outputdir .. '/App/"'
+        }
 
     filter "configurations:Debug"
         defines "MAPPER_DEBUG"

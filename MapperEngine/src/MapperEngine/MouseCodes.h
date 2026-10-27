@@ -1,6 +1,6 @@
 #pragma once
 
-namespace MapperEmgine
+namespace MapperEngine
 {
 	using MouseCode = uint16_t;
 

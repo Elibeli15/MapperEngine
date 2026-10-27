@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mppch.h"
+#include "MapperEngine/Core/Timestep.h"
 #include "MapperEngine/Events/Event.h"
 
 namespace MapperEngine
@@ -16,7 +17,7 @@ namespace MapperEngine
 
         virtual void OnEvent(Event& event) {}
 
-        virtual void OnUpdate(float dt) {}
+        virtual void OnUpdate(Timestep ts) {}
         virtual void OnRender() {}
 
         template<std::derived_from<Layer> T, typename... Args>

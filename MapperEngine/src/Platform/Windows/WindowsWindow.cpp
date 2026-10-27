@@ -194,6 +194,7 @@ namespace MapperEngine {
         if (m_Window)
 			glfwDestroyWindow(m_Window);
 
+        glfwTerminate();
 		m_Window = nullptr;
     }
 

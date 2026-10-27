@@ -28,8 +28,6 @@ define PREBUILDCMDS
 endef
 define PRELINKCMDS
 endef
-define POSTBUILDCMDS
-endef
 
 ifeq ($(config),debug)
 TARGETDIR = ../bin/Debug-windows-x86_64/App
@@ -41,6 +39,10 @@ ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -g -std=c++20
 LIBS += ../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.lib ../MapperEngine/vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib ../MapperEngine/vendor/imgui/bin/Debug-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
 LDDEPS += ../bin/Debug-windows-x86_64/MapperEngine/MapperEngine.lib ../MapperEngine/vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib ../MapperEngine/vendor/imgui/bin/Debug-windows-x86_64/ImGui/ImGui.lib
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64
+define POSTBUILDCMDS
+	@echo Running postbuild commands
+	cp -rn "../App/assets" "../bin/Debug-windows-x86_64/App/"
+endef
 
 else ifeq ($(config),release)
 TARGETDIR = ../bin/Release-windows-x86_64/App
@@ -52,6 +54,10 @@ ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
 LIBS += ../bin/Release-windows-x86_64/MapperEngine/MapperEngine.lib ../MapperEngine/vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib ../MapperEngine/vendor/imgui/bin/Release-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
 LDDEPS += ../bin/Release-windows-x86_64/MapperEngine/MapperEngine.lib ../MapperEngine/vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib ../MapperEngine/vendor/imgui/bin/Release-windows-x86_64/ImGui/ImGui.lib
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
+define POSTBUILDCMDS
+	@echo Running postbuild commands
+	cp -rn "../App/assets" "../bin/Release-windows-x86_64/App/"
+endef
 
 else ifeq ($(config),dist)
 TARGETDIR = ../bin/Dist-windows-x86_64/App
@@ -63,6 +69,10 @@ ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
 LIBS += ../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.lib ../MapperEngine/vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib ../MapperEngine/vendor/imgui/bin/Dist-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
 LDDEPS += ../bin/Dist-windows-x86_64/MapperEngine/MapperEngine.lib ../MapperEngine/vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib ../MapperEngine/vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib ../MapperEngine/vendor/imgui/bin/Dist-windows-x86_64/ImGui/ImGui.lib
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
+define POSTBUILDCMDS
+	@echo Running postbuild commands
+	cp -rn "../App/assets" "../bin/Dist-windows-x86_64/App/"
+endef
 
 endif
 
