@@ -1,5 +1,5 @@
 #include "mppch.h"
-#include "OpenGLContext.h"
+#include "Platform/OpenGL/OpenGLContext.h"
 
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
@@ -14,6 +14,8 @@ namespace MapperEngine
 
     void OpenGLContext::Init()
     {
+        MAPPER_PROFILE_FUNCTION();
+        
         glfwMakeContextCurrent(m_WindowHandle);
         int status = gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress));
         MAPPER_CORE_ASSERT(status, "Failed to initialize GLAD!");
@@ -21,6 +23,8 @@ namespace MapperEngine
 
     void OpenGLContext::SwapBuffers()
     {
+        MAPPER_PROFILE_FUNCTION();
+
         glfwSwapBuffers(m_WindowHandle);
     }
 

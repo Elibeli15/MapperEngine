@@ -8,13 +8,13 @@
                 "${workspaceFolder}/MapperEngine/vendor/imgui/**",
                 "${workspaceFolder}/MapperEngine/vendor/glad/include/**",
                 "${workspaceFolder}/MapperEngine/src/MapperEngine/Events/**",
-                "${workspaceFolder}/MapperEngine/src/**"
+                "${workspaceFolder}/MapperEngine/src/**",
+                "${workspaceFolder}/MapperEngine/src"
             ],
             "defines": [
                 "_DEBUG",
                 "UNICODE",
                 "_UNICODE",
-                "MAPPER_PLATFORM_WINDOWS",
                 "MAPPER_BUILD_DLL",
                 "MAPPER_FMT_DEFINE",
                 "MAPPER_ENABLE_ASSERTS"

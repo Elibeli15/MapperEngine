@@ -80,7 +80,7 @@ project "MapperEngine"
 
         defines
         {
-            "MAPPER_PLATFORM_WINDOWS",
+            --"MAPPER_PLATFORM_WINDOWS",
             --"MAPPER_BUILD_DLL",
             "MAPPER_FMT_DEFINE"--,
             --"GLFW_INCLUDE_NONE"
@@ -121,7 +121,8 @@ project "App"
     --}
     files
     {
-        "%{prj.name}/src/Main.cpp",
+        "%{prj.name}/src/**.cpp",
+        "%{prj.name}/src/**.h"
     }
 
     includedirs
@@ -153,7 +154,6 @@ project "App"
 
         defines
         {
-            "MAPPER_PLATFORM_WINDOWS"
         }
 
     filter "system:windows"
@@ -161,12 +161,11 @@ project "App"
 
         defines
         {
-            "MAPPER_PLATFORM_WINDOWS"
         }
 
         postbuildcommands
         {
-            'cp -rn "%{wks.location}/App/assets" "%{wks.location}/bin/' .. outputdir .. '/App/"'
+            'cp -r "%{wks.location}/App/assets" "%{wks.location}/bin/' .. outputdir .. '/App/"'
         }
 
     filter "configurations:Debug"

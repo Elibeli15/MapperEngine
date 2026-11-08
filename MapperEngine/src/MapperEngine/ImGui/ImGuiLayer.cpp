@@ -1,7 +1,7 @@
 #include "mppch.h"
-#include "ImGuiLayer.h"
+#include "MapperEngine/ImGui/ImGuiLayer.h"
 
-#include "MapperEngine/Application.h"
+#include "MapperEngine/Core/Application.h"
 
 #include <imgui.h>
 #include <imgui_internal.h>
@@ -23,6 +23,8 @@ namespace MapperEngine
 
     void ImGuiLayer::OnAttach()
     {
+        MAPPER_PROFILE_FUNCTION();
+
         // Setup Dear ImGui context
         IMGUI_CHECKVERSION();
         ImGui::CreateContext();
@@ -52,11 +54,12 @@ namespace MapperEngine
         // Setup Platform/Renderer bindings
         ImGui_ImplGlfw_InitForOpenGL(window, true);
         ImGui_ImplOpenGL3_Init("#version 410");
-        MAPPER_CORE_INFO("ImGuiLayer Attached!");
     }
 
     void ImGuiLayer::OnDetach()
     {
+        MAPPER_PROFILE_FUNCTION();
+
         ImGui_ImplOpenGL3_Shutdown();
         ImGui_ImplGlfw_Shutdown();
         ImGui::DestroyContext();
@@ -64,6 +67,8 @@ namespace MapperEngine
 
     void ImGuiLayer::Begin()
     {
+        MAPPER_PROFILE_FUNCTION();
+
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
@@ -71,6 +76,8 @@ namespace MapperEngine
 
     void ImGuiLayer::End()
     {
+        MAPPER_PROFILE_FUNCTION();
+
         ImGuiIO& io = ImGui::GetIO();
         Application& app = Application::Get();
         io.DisplaySize = ImVec2((float)app.GetWindow().GetWidth(), (float)app.GetWindow().GetHeight());
@@ -86,11 +93,5 @@ namespace MapperEngine
             ImGui::RenderPlatformWindowsDefault();
             glfwMakeContextCurrent(backup_current_context);
         }
-    }
-    
-    void ImGuiLayer::OnRender()
-    {
-        static bool show = true;
-        ImGui::ShowDemoWindow(&show);
     }
 }

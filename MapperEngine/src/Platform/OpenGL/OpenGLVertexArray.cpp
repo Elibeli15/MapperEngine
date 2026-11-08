@@ -1,5 +1,5 @@
 #include "mppch.h"
-#include "OpenGLVertexArray.h"
+#include "Platform/OpenGL/OpenGLVertexArray.h"
 
 #include <glad/glad.h>
 
@@ -29,26 +29,36 @@ namespace MapperEngine
 
     OpenGLVertexArray::OpenGLVertexArray()
     {
+        MAPPER_PROFILE_FUNCTION();
+
         glGenVertexArrays(1, &m_RendererID);
     }
     
     OpenGLVertexArray::~OpenGLVertexArray()
     {
+        MAPPER_PROFILE_FUNCTION();
+
         glDeleteVertexArrays(1, &m_RendererID);
     }
     
     void OpenGLVertexArray::Bind() const
     {
+        MAPPER_PROFILE_FUNCTION();
+
         glBindVertexArray(m_RendererID);
     }
 
     void OpenGLVertexArray::Unbind() const
     {
+        MAPPER_PROFILE_FUNCTION();
+
         glBindVertexArray(0);
     }
 
     void OpenGLVertexArray::AddVertexBuffer(const Ref<VertexBuffer>& vertexBuffer)
     {
+        MAPPER_PROFILE_FUNCTION();
+
         MAPPER_CORE_ASSERT(vertexBuffer->GetLayout().GetElements().size(), "Vertex Buffer has no Layout!");
         glBindVertexArray(m_RendererID);
         vertexBuffer->Bind();
@@ -72,6 +82,8 @@ namespace MapperEngine
 
     void OpenGLVertexArray::SetIndexBuffer(const Ref<IndexBuffer>& indexBuffer)
     {
+        MAPPER_PROFILE_FUNCTION();
+        
         glBindVertexArray(m_RendererID);
         indexBuffer->Bind();
 

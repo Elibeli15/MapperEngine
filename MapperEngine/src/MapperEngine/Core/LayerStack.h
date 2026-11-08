@@ -1,8 +1,8 @@
 #pragma once
 
 #include "mppch.h"
-#include "Core.h"
-#include "Layer.h"
+#include "MapperEngine/Core/Core.h"
+#include "MapperEngine/Core/Layer.h"
 
 namespace MapperEngine {
 

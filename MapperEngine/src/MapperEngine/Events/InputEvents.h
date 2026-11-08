@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Event.h"
-#include "MapperEngine/KeyCodes.h"
+#include "MapperEngine/Events/Event.h"
+#include "MapperEngine/Core/KeyCodes.h"
 
 namespace MapperEngine {
 

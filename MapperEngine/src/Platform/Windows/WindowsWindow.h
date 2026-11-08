@@ -1,6 +1,6 @@
 #pragma once
 
-#include "MapperEngine/Window.h"
+#include "MapperEngine/Core/Window.h"
 #include "MapperEngine/Events/Event.h"
 #include "MapperEngine/Events/WindowEvents.h"
 #include "MapperEngine/Events/InputEvents.h"
@@ -17,7 +17,6 @@ namespace MapperEngine {
         virtual ~WindowsWindow();
 
         void OnUpdate() override;
-        void Destroy() override;
 
         bool ShouldClose() const override;
 

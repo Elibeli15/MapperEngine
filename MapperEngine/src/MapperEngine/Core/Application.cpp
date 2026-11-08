@@ -1,10 +1,10 @@
 #include "mppch.h"
-#include "Application.h"
+#include "MapperEngine/Core/Application.h"
 
-#include "Events/WindowEvents.h"
-#include "Input.h"
+#include "MapperEngine/Events/WindowEvents.h"
+#include "MapperEngine/Core/Input.h"
 
-#include "Renderer/Renderer.h"
+#include "MapperEngine/Renderer/Renderer.h"
 
 #include <GLFW/glfw3.h>
 
@@ -17,6 +17,8 @@ namespace MapperEngine
 	Application::Application(const ApplicationSpecification& specification)
 		: m_Specification(specification)
 	{
+		MAPPER_PROFILE_FUNCTION();
+
 		MAPPER_CORE_ASSERT(!s_Application, "Application already exists!");
 		s_Application = this;
 
@@ -24,7 +26,7 @@ namespace MapperEngine
 		if (!m_Specification.WorkingDirectory.empty())
 			std::filesystem::current_path(m_Specification.WorkingDirectory);
 
-		m_Window = std::unique_ptr<Window>(Window::Create());
+		m_Window = std::unique_ptr<Window>(Window::Create(WindowSpecification(m_Specification.Name)));
 		m_Window->SetEventCallback(MAPPER_BIND_EVENT_FN(Application::OnEvent));
 
 		Renderer::Init();
@@ -35,21 +37,23 @@ namespace MapperEngine
 
 	Application::~Application()
 	{
-		m_Window->Destroy();
+		MAPPER_PROFILE_FUNCTION();
 
 		s_Application = nullptr;
 	}
 
 	void Application::PushLayer(Layer* layer)
 	{
-		MAPPER_CORE_INFO("Pushing Layer: {0}", layer->GetName());
+		MAPPER_PROFILE_FUNCTION();
+
 		m_LayerStack.PushLayer(layer);
 		layer->OnAttach();
 	}
 
 	void Application::PushOverlay(Layer* layer)
 	{
-		MAPPER_CORE_INFO("Pushing Overlay: {0}", layer->GetName());
+		MAPPER_PROFILE_FUNCTION();
+
 		m_LayerStack.PushOverlay(layer);
 		layer->OnAttach();
 	}
@@ -61,6 +65,8 @@ namespace MapperEngine
 
 	void Application::OnEvent(Event& e)
 	{
+		MAPPER_PROFILE_FUNCTION();
+
 		EventDispatcher dispatcher(e);
 		dispatcher.Dispatch<MapperEngine::WindowCloseEvent>(MAPPER_BIND_EVENT_FN(Application::OnWindowClose));
 		dispatcher.Dispatch<MapperEngine::WindowResizeEvent>(MAPPER_BIND_EVENT_FN(Application::OnWindowResize));
@@ -70,6 +76,8 @@ namespace MapperEngine
 
 	void Application::Run()
 	{
+		MAPPER_PROFILE_FUNCTION();
+
 		m_Running = true;
 
 		float lastTime = GetTime();
@@ -77,6 +85,7 @@ namespace MapperEngine
 		// Main Application loop
 		while (m_Running)
 		{
+			MAPPER_PROFILE_SCOPE("RunLoop");
 			AppTickEvent event;
 			QueueEvent(event);
 
@@ -91,23 +100,33 @@ namespace MapperEngine
 			lastTime = currentTime;
 
 			// Main layer update here
-			for (Layer* layer : m_LayerStack)
+			if (!m_Minimized)
 			{
-				layer->OnUpdate(timestep);
-				
-				AppUpdateEvent event;
-				QueueEvent(event);	
+				{
+					MAPPER_PROFILE_SCOPE("LayerStack OnUpdate");
+					for (Layer* layer : m_LayerStack)
+					{
+						layer->OnUpdate(timestep);
+						
+						AppUpdateEvent event;
+						QueueEvent(event);
+					}
+				}
+					
+				// NOTE: rendering can be done elsewhere (eg. render thread)
+				m_ImGuiLayer->Begin();
+				{
+					MAPPER_PROFILE_SCOPE("LayerStack OnImGuiRender");
+					for (Layer* layer : m_LayerStack)
+					{
+						layer->OnImGuiRender();
+						
+						AppRenderEvent event;
+						QueueEvent(event);
+					}
+				}
 			}
 
-			// NOTE: rendering can be done elsewhere (eg. render thread)
-			m_ImGuiLayer->Begin();
-			for (Layer* layer : m_LayerStack)
-			{
-				layer->OnRender();
-
-				AppRenderEvent event;
-				QueueEvent(event);
-			}
 			m_ImGuiLayer->End();
 
 			m_Window->OnUpdate();
@@ -138,6 +157,15 @@ namespace MapperEngine
     
 	bool Application::OnWindowResize(WindowResizeEvent& e)
 	{
+		if (e.GetWidth() == 0 ||e.GetHeight() == 0)
+		{
+			m_Minimized = true;
+			return false;
+		}
+
+		m_Minimized = false;
+		Renderer::OnWindowResize(e.GetWidth(), e.GetHeight());
+
 		return false;
 	}
 

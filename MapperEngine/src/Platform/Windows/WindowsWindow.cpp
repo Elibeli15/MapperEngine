@@ -1,6 +1,6 @@
 #include "mppch.h"
 
-#include "WindowsWindow.h"
+#include "Platform/Windows/WindowsWindow.h"
 
 #include "Platform/OpenGL/OpenGLContext.h"
 
@@ -8,7 +8,7 @@
 
 namespace MapperEngine {
 
-    static bool s_GLFWInitialized = false;
+    static uint8_t s_GLFWWindowCount = 0;
 
     static void GLFWErrorCallback(int error, const char* decription)
     {
@@ -20,41 +20,37 @@ namespace MapperEngine {
         return new WindowsWindow(props);
     }
 
-    void WindowsWindow::Destroy()
-    {
-        Shutdown();
-    }
-
     WindowsWindow::WindowsWindow(const WindowSpecification& props)
     {
+        MAPPER_PROFILE_FUNCTION();
+
         Init(props);
     }
 
     WindowsWindow::~WindowsWindow()
     {
+        MAPPER_PROFILE_FUNCTION();
+
         Shutdown();
     }
 
     void WindowsWindow::Init(const WindowSpecification& props)
     {
+        MAPPER_PROFILE_FUNCTION();
+
         m_Data.Title = props.Title;
         m_Data.Width = props.Width;
         m_Data.Height = props.Height;
         m_Data.VSync = props.VSync;
-
-        MAPPER_CORE_INFO("Creating Window {0} ({1}, {2})", props.Title, props.Width, props.Height);
         
-        if (!s_GLFWInitialized)
+        if (s_GLFWWindowCount == 0)
         {
-            MAPPER_CORE_INFO("Trying to Initialize GLFW");
-            //TODO: glfwTerminate on system shutdown
+            MAPPER_PROFILE_SCOPE("glfwInit");
             int success = glfwInit();
             MAPPER_CORE_ASSERT(success, "Could not initialize GLFW!");
             if (!success)
                 throw std::runtime_error("Could not initialize GLFW");
             glfwSetErrorCallback(GLFWErrorCallback);
-            s_GLFWInitialized = true;
-            MAPPER_CORE_INFO("Initialized GLFW");
         }
         
         glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
@@ -62,14 +58,15 @@ namespace MapperEngine {
 		glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 		glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GL_TRUE);
         
-        MAPPER_CORE_INFO("Initializing GLFW window");
-        m_Window = glfwCreateWindow((int)props.Width, (int)props.Height, m_Data.Title.c_str(), nullptr, nullptr);
-        if (!m_Window)
-		{
-            MAPPER_CORE_ERROR("Failed to create GLFW window!\n");
-			assert(false);
-		}
-        MAPPER_CORE_INFO("Initialized GLFW window");
+        {
+            MAPPER_PROFILE_SCOPE("glfwCreateWindow");
+            m_Window = glfwCreateWindow((int)props.Width, (int)props.Height, m_Data.Title.c_str(), nullptr, nullptr);
+            if (!m_Window)
+            {
+                MAPPER_CORE_ASSERT(false, "Failed to create GLFW window!\n");
+            }
+            ++s_GLFWWindowCount;
+        }
 
         m_Context = new OpenGLContext(m_Window);
         m_Context->Init();
@@ -191,6 +188,8 @@ namespace MapperEngine {
 
     void WindowsWindow::Shutdown()
     {
+        MAPPER_PROFILE_FUNCTION();
+
         if (m_Window)
 			glfwDestroyWindow(m_Window);
 
@@ -200,12 +199,16 @@ namespace MapperEngine {
 
     void WindowsWindow::OnUpdate()
     {
+        MAPPER_PROFILE_FUNCTION();
+
         glfwPollEvents();
         m_Context->SwapBuffers();
     }
 
     void WindowsWindow::SetVSync(bool enabled)
     {
+        MAPPER_PROFILE_FUNCTION();
+
         if (enabled)
             glfwSwapInterval(1);
         else

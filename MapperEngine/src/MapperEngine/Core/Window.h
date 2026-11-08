@@ -2,7 +2,7 @@
 
 #include "mppch.h"
 
-#include "MapperEngine/Core.h"
+#include "MapperEngine/Core/Core.h"
 #include "MapperEngine/Events/Event.h"
 
 //#include <glad/glad.h>
@@ -35,10 +35,9 @@ namespace MapperEngine
     public:
         using EventCallbackFn = std::function<void(Event&)>; 
 
-        virtual ~Window() {};
+        virtual ~Window() = default;
 
         virtual void OnUpdate() = 0;
-        virtual void Destroy() = 0;
 
         virtual bool ShouldClose() const = 0;
 

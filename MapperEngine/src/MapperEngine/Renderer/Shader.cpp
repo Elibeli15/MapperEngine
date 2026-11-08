@@ -1,7 +1,7 @@
 #include "mppch.h"
-#include "Shader.h"
+#include "MapperEngine/Renderer/Shader.h"
 
-#include "Renderer.h"
+#include "MapperEngine/Renderer/Renderer.h"
 
 #include "Platform/OpenGL/OpenGLShader.h"
 
@@ -12,7 +12,7 @@ namespace MapperEngine
         switch (Renderer::GetAPI())
         {
             case RendererAPI::API::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
-            case RendererAPI::API::OpenGL:   return std::make_shared<OpenGLShader>(filepath);
+            case RendererAPI::API::OpenGL:   return CreateRef<OpenGLShader>(filepath);
         }
 
         MAPPER_CORE_ASSERT(false, "Unknown RendererAPI!");
@@ -24,7 +24,7 @@ namespace MapperEngine
         switch (Renderer::GetAPI())
         {
         case RendererAPI::API::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
-        case RendererAPI::API::OpenGL:   return std::make_shared<OpenGLShader>(name, vertexSrc, fragmentSrc);
+        case RendererAPI::API::OpenGL:   return CreateRef<OpenGLShader>(name, vertexSrc, fragmentSrc);
         }
 
         MAPPER_CORE_ASSERT(false, "Unknown RendererAPI!");

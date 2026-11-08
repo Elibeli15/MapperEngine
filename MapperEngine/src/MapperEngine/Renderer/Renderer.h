@@ -1,8 +1,8 @@
 #pragma once
 
-#include "RenderCommand.h"
-#include "Shader.h"
-#include "OrthographicCamera.h"
+#include "MapperEngine/Renderer/RenderCommand.h"
+#include "MapperEngine/Renderer/Shader.h"
+#include "MapperEngine/Renderer/OrthographicCamera.h"
 
 namespace MapperEngine
 {
@@ -10,6 +10,7 @@ namespace MapperEngine
     {
     public:
         static void Init();
+        static void OnWindowResize(uint32_t width, uint32_t height);
 
         static void BeginScene(OrthographicCamera& camera);
         static void EndScene();

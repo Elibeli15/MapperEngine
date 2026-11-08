@@ -1,7 +1,7 @@
 #pragma once
 
 #include "mppch.h"
-#include "MapperEngine/Core.h"
+#include "MapperEngine/Core/Core.h"
 
 namespace MapperEngine
 {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "MapperEngine/Input.h"
+#include "MapperEngine/Core/Input.h"
 
 namespace MapperEngine
 {

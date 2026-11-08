@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Buffer.h"
+#include "MapperEngine/Renderer/Buffer.h"
 
 namespace MapperEngine
 {

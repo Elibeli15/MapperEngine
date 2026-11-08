@@ -1,10 +1,13 @@
 #include <MapperGameEngine.h>
+#include <MapperEngine/Core/EntryPoint.h>
 
 #include "Platform/OpenGL/OpenGLShader.h"
 
 #include "imgui/imgui.h"
 
 #include <glm/gtc/type_ptr.hpp>
+
+#include "Test2D.h"
 
 class ExampleLayer : public MapperEngine::Layer
 {
@@ -63,7 +66,7 @@ public:
 		MapperEngine::Renderer::EndScene();
 	}
 
-	virtual void OnRender() override
+	virtual void OnImGuiRender() override
 	{
 		ImGui::Begin("Settings");
 		ImGui::ColorEdit3("Color", glm::value_ptr(m_Color));
@@ -90,11 +93,11 @@ class App : public MapperEngine::Application
 {
 public:
 
-	App()
+	App(const MapperEngine::ApplicationSpecification& specification)
+		: MapperEngine::Application(specification)
 	{
-		MAPPER_INFO("Pushing Layers!");
-		PushLayer(new ExampleLayer());
-		MAPPER_INFO("Done Pushing Layers!");
+		//PushLayer(new ExampleLayer());
+		PushLayer(new Test2D());
 	}
 
 	~App()
@@ -108,5 +111,5 @@ MapperEngine::Application* MapperEngine::CreateApplication(MapperEngine::Applica
 	MapperEngine::ApplicationSpecification appSpec;
 	appSpec.Name = "Architecture";
 	appSpec.CommandLineArgs = spec;
-	return new App();
+	return new App(appSpec);
 }

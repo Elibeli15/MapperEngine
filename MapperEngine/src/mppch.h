@@ -5,6 +5,7 @@
 #include <utility>
 #include <algorithm>
 #include <functional>
+#include <chrono>
 
 #include <set>
 #include <format>
@@ -22,7 +23,11 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#include "MapperEngine/Log.h"
+#include "MapperEngine/Core/Core.h"
+
+#include "MapperEngine/Core/Log.h"
+
+#include "MapperEngine/Debug/Instrumentor.h"
 
 #ifdef MAPPER_PLATFORM_WINDOWS
     #include <windows.h>

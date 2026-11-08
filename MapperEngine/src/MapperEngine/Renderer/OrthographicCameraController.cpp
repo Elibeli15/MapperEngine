@@ -1,8 +1,8 @@
 #include "mppch.h"
-#include "OrthographicCameraController.h"
+#include "MapperEngine/Renderer/OrthographicCameraController.h"
 
-#include "MapperEngine/Input.h"
-#include "MapperEngine/KeyCodes.h"
+#include "MapperEngine/Core/Input.h"
+#include "MapperEngine/Core/KeyCodes.h"
 
 namespace MapperEngine
 {
@@ -13,6 +13,8 @@ namespace MapperEngine
 
     void OrthographicCameraController::OnUpdate(Timestep ts)
     {
+        MAPPER_PROFILE_FUNCTION();
+
         if (Input::IsKeyPressed(Key::A))
 			m_CameraPosition.x -= m_CameraTranslationSpeed * ts;
 		else if (Input::IsKeyPressed(Key::D))
@@ -28,7 +30,7 @@ namespace MapperEngine
             if (Input::IsKeyPressed(Key::Q))
                 m_CameraRotation += m_CameraRotationSpeed * ts;
             if (Input::IsKeyPressed(Key::E))
-                m_CameraRotation += m_CameraRotationSpeed * ts;
+                m_CameraRotation -= m_CameraRotationSpeed * ts;
 
             m_Camera.SetRotation(m_CameraRotation);
         }
@@ -40,6 +42,8 @@ namespace MapperEngine
 
     void OrthographicCameraController::OnEvent(Event& e)
     {
+        MAPPER_PROFILE_FUNCTION();
+
         EventDispatcher dispatcher(e);
         dispatcher.Dispatch<MouseScrolledEvent>(MAPPER_BIND_EVENT_FN(OrthographicCameraController::OnMouseScrolled));
         dispatcher.Dispatch<WindowResizeEvent>(MAPPER_BIND_EVENT_FN(OrthographicCameraController::OnWindowResized));
@@ -47,6 +51,8 @@ namespace MapperEngine
 
     bool OrthographicCameraController::OnMouseScrolled(MouseScrolledEvent& e)
     {
+        MAPPER_PROFILE_FUNCTION();
+
         m_ZoomLevel -= e.GetYOffset() * 0.25f;
         m_ZoomLevel = std::max(m_ZoomLevel, 0.25f);
         m_Camera.SetProjection(-m_AspectRatio * m_ZoomLevel, m_AspectRatio * m_ZoomLevel, -m_ZoomLevel, m_ZoomLevel);
@@ -55,6 +61,8 @@ namespace MapperEngine
 
     bool OrthographicCameraController::OnWindowResized(WindowResizeEvent& e)
     {
+        MAPPER_PROFILE_FUNCTION();
+
         m_AspectRatio = (float)e.GetWidth() / (float)e.GetHeight();
         m_Camera.SetProjection(-m_AspectRatio * m_ZoomLevel, m_AspectRatio * m_ZoomLevel, -m_ZoomLevel, m_ZoomLevel);        
         return false;

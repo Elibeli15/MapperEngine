@@ -1,7 +1,7 @@
 #include "mppch.h"
-#include "WindowsInput.h"
+#include "Platform/Windows/WindowsInput.h"
 
-#include "MapperEngine/Application.h"
+#include "MapperEngine/Core/Application.h"
 #include <GLFW/glfw3.h>
 
 namespace MapperEngine

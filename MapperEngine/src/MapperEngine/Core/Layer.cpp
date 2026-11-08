@@ -1,7 +1,7 @@
 #include "mppch.h"
 
-#include "Layer.h"
-#include "Application.h"
+#include "MapperEngine/Core/Layer.h"
+#include "MapperEngine/Core/Application.h"
 
 namespace MapperEngine
 {
@@ -12,6 +12,8 @@ namespace MapperEngine
 
     void Layer::QueueTransition(std::unique_ptr<Layer> toLayer)
     {
+        MAPPER_PROFILE_FUNCTION();
+
         TransitionQueue_t transition;
         transition.activeLayer = this;
         transition.toLayer = std::move(toLayer);

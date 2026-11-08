@@ -1,5 +1,6 @@
 #include "mppch.h"
-#include "Renderer.h"
+#include "MapperEngine/Renderer/Renderer.h"
+#include "MapperEngine/Renderer/Renderer2D.h"
 
 #include "Platform/OpenGL/OpenGLShader.h"
 
@@ -10,7 +11,15 @@ namespace MapperEngine
 
     void Renderer::Init()
     {
+        MAPPER_PROFILE_FUNCTION();
+        
         RenderCommand::Init();
+        Renderer2D::Init();
+    }
+
+    void Renderer::OnWindowResize(uint32_t width, uint32_t height)
+    {
+        RenderCommand::SetViewport(0, 0, width, height);
     }
 
     void Renderer::BeginScene(OrthographicCamera& camera)

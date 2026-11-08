@@ -1,7 +1,7 @@
 #include "mppch.h"
 #include "Buffer.h"
 
-#include "Renderer.h"
+#include "MapperEngine/Renderer/Renderer.h"
 
 #include "Platform/OpenGL/OpenGLBuffer.h"
 
@@ -12,7 +12,7 @@ namespace MapperEngine
         switch (Renderer::GetAPI())
         {
         case RendererAPI::API::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
-        case RendererAPI::API::OpenGL:   return std::make_shared<OpenGLVertexBuffer>(vertices, size);
+        case RendererAPI::API::OpenGL:   return CreateRef<OpenGLVertexBuffer>(vertices, size);
         }
 
         MAPPER_CORE_ASSERT(false, "Unknown RendererAPI!");
@@ -24,7 +24,7 @@ namespace MapperEngine
         switch (Renderer::GetAPI())
         {
         case RendererAPI::API::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
-        case RendererAPI::API::OpenGL:   return std::make_shared<OpenGLIndexBuffer>(indices, count);
+        case RendererAPI::API::OpenGL:   return CreateRef<OpenGLIndexBuffer>(indices, count);
         }
 
         MAPPER_CORE_ASSERT(false, "Unknown RendererAPI!");

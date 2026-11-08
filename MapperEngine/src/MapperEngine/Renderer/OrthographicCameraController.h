@@ -3,8 +3,8 @@
 #include "MapperEngine/Renderer/OrthographicCamera.h"
 #include "MapperEngine/Core/Timestep.h"
 
-#include "MapperEngine/Events//InputEvents.h"
-#include "MapperEngine/Events//WindowEvents.h"
+#include "MapperEngine/Events/InputEvents.h"
+#include "MapperEngine/Events/WindowEvents.h"
 
 namespace MapperEngine
 {

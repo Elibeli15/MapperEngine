@@ -1,5 +1,5 @@
 #include "mppch.h"
-#include "OpenGLShader.h"
+#include "Platform/OpenGL/OpenGLShader.h"
 
 #include <glad/glad.h>
 
@@ -20,6 +20,8 @@ namespace MapperEngine
 
     OpenGLShader::OpenGLShader(const std::string& filepath)
 	{
+		MAPPER_PROFILE_FUNCTION();
+
 		std::string source = ReadFile(filepath);
 		auto shaderSources = PreProcess(source);
 		Compile(shaderSources);
@@ -35,6 +37,8 @@ namespace MapperEngine
 	OpenGLShader::OpenGLShader(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc)
 		: m_Name(name)
     {
+		MAPPER_PROFILE_FUNCTION();
+
 		std::unordered_map<GLenum, std::string> sources;
 		sources[GL_VERTEX_SHADER] = vertexSrc;
 		sources[GL_FRAGMENT_SHADER] = fragmentSrc;
@@ -43,11 +47,15 @@ namespace MapperEngine
 
     OpenGLShader::~OpenGLShader()
     {
+		MAPPER_PROFILE_FUNCTION();
+
         glDeleteProgram(m_RendererID);
     }
 
 	std::string OpenGLShader::ReadFile(const std::string& filepath)
 	{
+		MAPPER_PROFILE_FUNCTION();
+
 		std::string result;
 		std::ifstream in(filepath, std::ios::in | std::ios::binary);
 		if (in)
@@ -68,6 +76,8 @@ namespace MapperEngine
 
 	std::unordered_map<GLenum, std::string> OpenGLShader::PreProcess(const std::string& source)
 	{
+		MAPPER_PROFILE_FUNCTION();
+
 		std::unordered_map<GLenum, std::string> shaderSources;
 
 		const char* typeToken = "#type";
@@ -91,6 +101,8 @@ namespace MapperEngine
 
 	void OpenGLShader::Compile(const std::unordered_map<GLenum, std::string>& shaderSources)
 	{
+		MAPPER_PROFILE_FUNCTION();
+
 		GLuint program = glCreateProgram();
 		MAPPER_CORE_ASSERT(shaderSources.size() <= 2, "We only support 2 shaders for now!");
 		int glShaderIDIndex = 0;
@@ -159,13 +171,74 @@ namespace MapperEngine
 
     void OpenGLShader::Bind() const
     {
+		MAPPER_PROFILE_FUNCTION();
+
         glUseProgram(m_RendererID);
     }
 
     void OpenGLShader::Unbind() const
     {
+		MAPPER_PROFILE_FUNCTION();
+
         glUseProgram(0);
     }
+
+	void OpenGLShader::SetBool(const std::string& name, const bool value)
+	{
+		MAPPER_PROFILE_FUNCTION();
+
+		UploadUniformInt(name, value);
+	}
+
+	void OpenGLShader::SetInt(const std::string& name, const int value)
+	{
+		MAPPER_PROFILE_FUNCTION();
+
+		UploadUniformInt(name, value);
+	}
+
+	void OpenGLShader::SetFloat(const std::string& name, const float value)
+	{
+		MAPPER_PROFILE_FUNCTION();
+
+		UploadUniformFloat(name, value);
+	}
+
+	void OpenGLShader::SetFloat2(const std::string& name, const glm::vec2& value)
+	{
+		MAPPER_PROFILE_FUNCTION();
+
+		UploadUniformFloat2(name, value);
+	}
+
+	void OpenGLShader::SetFloat3(const std::string& name, const glm::vec3& value)
+	{
+		MAPPER_PROFILE_FUNCTION();
+
+		UploadUniformFloat3(name, value);
+	}
+
+	void OpenGLShader::SetFloat4(const std::string& name, const glm::vec4& value)
+	{
+		MAPPER_PROFILE_FUNCTION();
+
+		UploadUniformFloat4(name, value);
+	}
+
+	void OpenGLShader::SetMat3(const std::string& name, const glm::mat3& value)
+	{
+		MAPPER_PROFILE_FUNCTION();
+
+		UploadUniformMat3(name, value);
+	}
+
+	void OpenGLShader::SetMat4(const std::string& name, const glm::mat4& value)
+	{
+		MAPPER_PROFILE_FUNCTION();
+
+		UploadUniformMat4(name, value);
+	}
+
 
     void OpenGLShader::UploadUniformInt(const std::string& name, int value)
     {

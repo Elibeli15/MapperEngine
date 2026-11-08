@@ -38,7 +38,7 @@ ifeq ($(config),debug)
 TARGETDIR = ../bin/Debug-windows-x86_64/MapperEngine
 TARGET = $(TARGETDIR)/MapperEngine.lib
 OBJDIR = ../bin-int/Debug-windows-x86_64/MapperEngine
-DEFINES += -D_CRT_SECURE_NO_WARNINGS -DMAPPER_PLATFORM_WINDOWS -DMAPPER_FMT_DEFINE -DMAPPER_DEBUG
+DEFINES += -D_CRT_SECURE_NO_WARNINGS -DMAPPER_FMT_DEFINE -DMAPPER_DEBUG
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -g
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -g -std=c++20
 LIBS += vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Debug-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
@@ -49,7 +49,7 @@ else ifeq ($(config),release)
 TARGETDIR = ../bin/Release-windows-x86_64/MapperEngine
 TARGET = $(TARGETDIR)/MapperEngine.lib
 OBJDIR = ../bin-int/Release-windows-x86_64/MapperEngine
-DEFINES += -D_CRT_SECURE_NO_WARNINGS -DMAPPER_PLATFORM_WINDOWS -DMAPPER_FMT_DEFINE -DMAPPER_RELEASE
+DEFINES += -D_CRT_SECURE_NO_WARNINGS -DMAPPER_FMT_DEFINE -DMAPPER_RELEASE
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
 LIBS += vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Release-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
@@ -60,7 +60,7 @@ else ifeq ($(config),dist)
 TARGETDIR = ../bin/Dist-windows-x86_64/MapperEngine
 TARGET = $(TARGETDIR)/MapperEngine.lib
 OBJDIR = ../bin-int/Dist-windows-x86_64/MapperEngine
-DEFINES += -D_CRT_SECURE_NO_WARNINGS -DMAPPER_PLATFORM_WINDOWS -DMAPPER_FMT_DEFINE -DMAPPER_DIST
+DEFINES += -D_CRT_SECURE_NO_WARNINGS -DMAPPER_FMT_DEFINE -DMAPPER_DIST
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
 LIBS += vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Dist-windows-x86_64/ImGui/ImGui.lib -lopengl32 -lgdi32 -luser32 -lkernel32
@@ -96,6 +96,7 @@ GENERATED += $(OBJDIR)/OrthographicCamera.o
 GENERATED += $(OBJDIR)/OrthographicCameraController.o
 GENERATED += $(OBJDIR)/RenderCommand.o
 GENERATED += $(OBJDIR)/Renderer.o
+GENERATED += $(OBJDIR)/Renderer2D.o
 GENERATED += $(OBJDIR)/RendererAPI.o
 GENERATED += $(OBJDIR)/Shader.o
 GENERATED += $(OBJDIR)/Texture.o
@@ -120,6 +121,7 @@ OBJECTS += $(OBJDIR)/OrthographicCamera.o
 OBJECTS += $(OBJDIR)/OrthographicCameraController.o
 OBJECTS += $(OBJDIR)/RenderCommand.o
 OBJECTS += $(OBJDIR)/Renderer.o
+OBJECTS += $(OBJDIR)/Renderer2D.o
 OBJECTS += $(OBJDIR)/RendererAPI.o
 OBJECTS += $(OBJDIR)/Shader.o
 OBJECTS += $(OBJDIR)/Texture.o
@@ -190,7 +192,16 @@ endif
 # File Rules
 # #############################################
 
-$(OBJDIR)/Application.o: src/MapperEngine/Application.cpp
+$(OBJDIR)/Application.o: src/MapperEngine/Core/Application.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/Layer.o: src/MapperEngine/Core/Layer.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/LayerStack.o: src/MapperEngine/Core/LayerStack.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/Log.o: src/MapperEngine/Core/Log.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/ImGuiBuild.o: src/MapperEngine/ImGui/ImGuiBuild.cpp
@@ -199,28 +210,22 @@ $(OBJDIR)/ImGuiBuild.o: src/MapperEngine/ImGui/ImGuiBuild.cpp
 $(OBJDIR)/ImGuiLayer.o: src/MapperEngine/ImGui/ImGuiLayer.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/Layer.o: src/MapperEngine/Layer.cpp
-	@echo "$(notdir $<)"
-	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/LayerStack.o: src/MapperEngine/LayerStack.cpp
-	@echo "$(notdir $<)"
-	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/Log.o: src/MapperEngine/Log.cpp
-	@echo "$(notdir $<)"
-	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/OrthographicCameraController.o: src/MapperEngine/OrthographicCameraController.cpp
-	@echo "$(notdir $<)"
-	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/Buffer.o: src/MapperEngine/Renderer/Buffer.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/OrthographicCamera.o: src/MapperEngine/Renderer/OrthographicCamera.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/OrthographicCameraController.o: src/MapperEngine/Renderer/OrthographicCameraController.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/RenderCommand.o: src/MapperEngine/Renderer/RenderCommand.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/Renderer.o: src/MapperEngine/Renderer/Renderer.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/Renderer2D.o: src/MapperEngine/Renderer/Renderer2D.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/RendererAPI.o: src/MapperEngine/Renderer/RendererAPI.cpp

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "MapperEngine/Layer.h"
+#include "MapperEngine/Core/Layer.h"
 
 #include "MapperEngine/Events/InputEvents.h"
 #include "MapperEngine/Events/WindowEvents.h"
@@ -15,7 +15,7 @@ namespace MapperEngine
 
         virtual void OnAttach() override;
         virtual void OnDetach() override;
-        virtual void OnRender() override;
+        //virtual void OnEvent(Event& e) override;
 
         void Begin();
         void End();

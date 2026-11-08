@@ -1,15 +1,15 @@
 #pragma once
 
 #include "mppch.h"
-#include "Core.h"
-#include "LayerStack.h"
-#include "Window.h"
-#include "Events/Event.h"
-#include "Events/WindowEvents.h"
+#include "MapperEngine/Core/Core.h"
+#include "MapperEngine/Core/LayerStack.h"
+#include "MapperEngine/Core/Window.h"
+#include "MapperEngine/Events/Event.h"
+#include "MapperEngine/Events/WindowEvents.h"
 
 #include "MapperEngine/Core/Timestep.h"
 
-#include "ImGui/ImGuiLayer.h"
+#include "MapperEngine/ImGui/ImGuiLayer.h"
 
 int main(int argc, char** argv);
 
@@ -44,7 +44,7 @@ namespace MapperEngine
     class Application
     {
     public:
-        Application(const ApplicationSpecification& specification = ApplicationSpecification());
+        Application(const ApplicationSpecification& specification);
         virtual ~Application();
 
         void Stop();

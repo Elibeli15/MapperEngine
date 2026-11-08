@@ -7,7 +7,7 @@ vendor/stb/stb_image.h
 vendor/stb/stb_image.cpp
 src/mppch.h
 src/MapperEngine/Core.h
-src/MapperEngine/Entrypoint.h
+src/MapperEngine/EntryPoint.h
 src/MapperEngine/Application.h
 src/MapperEngine/Application.cpp
 src/MapperEngine/Window.h
