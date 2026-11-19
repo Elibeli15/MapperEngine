@@ -183,21 +183,28 @@ namespace MapperEngine
         glUseProgram(0);
     }
 
-	void OpenGLShader::SetBool(const std::string& name, const bool value)
+	void OpenGLShader::SetBool(const std::string& name, bool value)
 	{
 		MAPPER_PROFILE_FUNCTION();
 
 		UploadUniformInt(name, value);
 	}
 
-	void OpenGLShader::SetInt(const std::string& name, const int value)
+	void OpenGLShader::SetInt(const std::string& name, int value)
 	{
 		MAPPER_PROFILE_FUNCTION();
 
 		UploadUniformInt(name, value);
 	}
+	
+	void OpenGLShader::SetIntArray(const std::string& name, int* values, uint32_t count)
+	{
+		MAPPER_PROFILE_FUNCTION();
 
-	void OpenGLShader::SetFloat(const std::string& name, const float value)
+		UploadUniformIntArray(name, values, count);
+	}
+
+	void OpenGLShader::SetFloat(const std::string& name, float value)
 	{
 		MAPPER_PROFILE_FUNCTION();
 
@@ -244,6 +251,12 @@ namespace MapperEngine
     {
         GLint location = glGetUniformLocation(m_RendererID, name.c_str());
 		glUniform1i(location, value);
+    }
+    
+	void OpenGLShader::UploadUniformIntArray(const std::string& name, int* values, uint32_t count)
+    {
+        GLint location = glGetUniformLocation(m_RendererID, name.c_str());
+		glUniform1iv(location, count, values);
     }
 
     void OpenGLShader::UploadUniformFloat(const std::string& name, float value)
