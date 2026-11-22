@@ -1,10 +1,5 @@
 #include "mppch.h"
-
 #include "Platform/Windows/WindowsWindow.h"
-
-#include "Platform/OpenGL/OpenGLContext.h"
-
-#include <stdexcept>
 
 namespace MapperEngine {
 
@@ -13,11 +8,6 @@ namespace MapperEngine {
     static void GLFWErrorCallback(int error, const char* decription)
     {
         MAPPER_CORE_ERROR("GLFW Error ({0}): {1}", error, decription);
-    }
-
-    Window* Window::Create(const WindowSpecification& props)
-    {
-        return new WindowsWindow(props);
     }
 
     WindowsWindow::WindowsWindow(const WindowSpecification& props)
@@ -68,7 +58,7 @@ namespace MapperEngine {
             ++s_GLFWWindowCount;
         }
 
-        m_Context = new OpenGLContext(m_Window);
+        m_Context = GraphicsContext::Create(m_Window);
         m_Context->Init();
 
         glfwSetWindowUserPointer(m_Window, &m_Data);

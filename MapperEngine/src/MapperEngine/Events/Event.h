@@ -35,7 +35,7 @@ namespace MapperEngine
     {
         friend class EventDispatcher;
     public:    
-        virtual ~Event() {}
+        virtual ~Event() = default;
         virtual EventType GetEventType() const = 0;
         virtual const char* GetName() const = 0;
         virtual int GetCategoryFlags() const = 0;

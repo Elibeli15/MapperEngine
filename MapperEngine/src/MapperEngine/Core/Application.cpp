@@ -26,7 +26,7 @@ namespace MapperEngine
 		if (!m_Specification.WorkingDirectory.empty())
 			std::filesystem::current_path(m_Specification.WorkingDirectory);
 
-		m_Window = std::unique_ptr<Window>(Window::Create(WindowSpecification(m_Specification.Name)));
+		m_Window = Window::Create(WindowSpecification(m_Specification.Name));
 		m_Window->SetEventCallback(MAPPER_BIND_EVENT_FN(Application::OnEvent));
 
 		Renderer::Init();

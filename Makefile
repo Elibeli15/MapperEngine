@@ -14,6 +14,7 @@ ifeq ($(config),debug)
   ImGui_config = debug
   MapperEngine_config = debug
   App_config = debug
+  Mapping_config = debug
 
 else ifeq ($(config),release)
   GLFW_config = release
@@ -21,6 +22,7 @@ else ifeq ($(config),release)
   ImGui_config = release
   MapperEngine_config = release
   App_config = release
+  Mapping_config = release
 
 else ifeq ($(config),dist)
   GLFW_config = dist
@@ -28,12 +30,13 @@ else ifeq ($(config),dist)
   ImGui_config = dist
   MapperEngine_config = dist
   App_config = dist
+  Mapping_config = dist
 
 else
   $(error "invalid configuration $(config)")
 endif
 
-PROJECTS := GLFW Glad ImGui MapperEngine App
+PROJECTS := GLFW Glad ImGui MapperEngine App Mapping
 
 .PHONY: all clean help $(PROJECTS) Dependencies
 
@@ -71,12 +74,19 @@ ifneq (,$(App_config))
 	@${MAKE} --no-print-directory -C App -f Makefile config=$(App_config)
 endif
 
+Mapping: MapperEngine GLFW Glad ImGui
+ifneq (,$(Mapping_config))
+	@echo "==== Building Mapping ($(Mapping_config)) ===="
+	@${MAKE} --no-print-directory -C Mapping -f Makefile config=$(Mapping_config)
+endif
+
 clean:
 	@${MAKE} --no-print-directory -C MapperEngine/vendor/GLFW -f Makefile clean
 	@${MAKE} --no-print-directory -C MapperEngine/vendor/glad -f Makefile clean
 	@${MAKE} --no-print-directory -C MapperEngine/vendor/imgui -f Makefile clean
 	@${MAKE} --no-print-directory -C MapperEngine -f Makefile clean
 	@${MAKE} --no-print-directory -C App -f Makefile clean
+	@${MAKE} --no-print-directory -C Mapping -f Makefile clean
 
 help:
 	@echo "Usage: make [config=name] [target]"
@@ -94,5 +104,6 @@ help:
 	@echo "   ImGui"
 	@echo "   MapperEngine"
 	@echo "   App"
+	@echo "   Mapping"
 	@echo ""
 	@echo "For more information, see https://github.com/premake/premake-core/wiki"

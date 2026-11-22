@@ -1,5 +1,6 @@
 workspace "2D-GameEngine"
     architecture "x64"
+    startproject "Mapping"
 
     configurations
     {
@@ -22,7 +23,6 @@ group "Dependencies"
         include "MapperEngine/vendor/GLFW"
         include "MapperEngine/vendor/glad"
         include "MapperEngine/vendor/imgui"
-
 group ""
 
 project "MapperEngine"
@@ -130,10 +130,7 @@ project "App"
         "MapperEngine/vendor/spdlog/include",
         "MapperEngine/src",
         "MapperEngine/vendor",
-        "%{IncludeDir.GLFW}",
-        "%{IncludeDir.glm}",
-        "%{IncludeDir.Glad}",
-        "%{IncludeDir.ImGui}"
+        "%{IncludeDir.glm}"
     }
 
     links
@@ -166,6 +163,77 @@ project "App"
         postbuildcommands
         {
             'cp -r "%{wks.location}/App/assets" "%{wks.location}/bin/' .. outputdir .. '/App/"'
+        }
+
+    filter "configurations:Debug"
+        defines "MAPPER_DEBUG"
+        runtime "Debug"
+        symbols "on"
+
+    filter "configurations:Release"
+        defines "MAPPER_RELEASE"
+        runtime "Release"
+        optimize "on"
+    
+    filter "configurations:Dist"
+        defines "MAPPER_DIST"
+        runtime "Release"
+        optimize "on"
+
+project "Mapping"
+    location "Mapping"
+    kind "ConsoleApp"
+    language "C++"
+    cppdialect "C++20"
+    staticruntime "on"
+
+    targetdir ("bin/" .. outputdir .. "/%{prj.name}")
+    objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
+
+    files
+    {
+        "%{prj.name}/src/**.cpp",
+        "%{prj.name}/src/**.h"
+    }
+
+    includedirs
+    {
+        "MapperEngine/vendor/spdlog/include",
+        "MapperEngine/src",
+        "MapperEngine/vendor",
+        "%{IncludeDir.glm}"
+    }
+
+    links
+    {
+        "MapperEngine",
+        "GLFW",
+        "Glad",
+        "ImGui",
+        "opengl32",
+        "gdi32",
+        "user32",
+        "kernel32"
+    }
+
+    filter { "system:windows", "action:gmake" }
+        linkoptions { "-mconsole" }
+        systemversion "latest"
+
+        defines
+        {
+        }
+
+    filter "system:windows"
+        systemversion "latest"
+
+        defines
+        {
+        }
+
+        postbuildcommands
+        {
+            'cp -r "%{wks.location}/Mapping/assets" "%{wks.location}/bin/' .. outputdir .. '/Mapping/"'
         }
 
     filter "configurations:Debug"

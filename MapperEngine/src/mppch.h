@@ -7,6 +7,8 @@
 #include <functional>
 #include <chrono>
 
+#include <stdexcept>
+
 #include <set>
 #include <format>
 #include <filesystem>

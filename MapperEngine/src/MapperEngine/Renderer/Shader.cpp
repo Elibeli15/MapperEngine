@@ -11,7 +11,7 @@ namespace MapperEngine
     {
         switch (Renderer::GetAPI())
         {
-            case RendererAPI::API::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
+            case RendererAPI::API::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supported!"); return nullptr;
             case RendererAPI::API::OpenGL:   return CreateRef<OpenGLShader>(filepath);
         }
 
@@ -23,7 +23,7 @@ namespace MapperEngine
     {
         switch (Renderer::GetAPI())
         {
-            case RendererAPI::API::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supperted!"); return nullptr;
+            case RendererAPI::API::None:     MAPPER_CORE_ASSERT(false, "RendererAPI::NONE is currently not supported!"); return nullptr;
             case RendererAPI::API::OpenGL:   return CreateRef<OpenGLShader>(name, vertexSrc, fragmentSrc);
         }
 

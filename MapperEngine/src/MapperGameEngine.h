@@ -21,6 +21,7 @@
 
 #include "MapperEngine/Renderer/Buffer.h"
 #include "MapperEngine/Renderer/Shader.h"
+#include "MapperEngine/Renderer/Framebuffer.h"
 #include "MapperEngine/Renderer/Texture.h"
 #include "MapperEngine/Renderer/VertexArray.h"
 

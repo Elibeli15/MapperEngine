@@ -13,6 +13,8 @@ void Test2D::OnAttach()
 	MAPPER_PROFILE_FUNCTION();
 
 	m_Texture = MapperEngine::Texture2D::Create("assets/textures/Scary_Bob.png");
+
+	m_CameraController.SetZoomLevel(5.0f);
 }
 
 void Test2D::OnDetach()
@@ -78,7 +80,7 @@ void Test2D::OnImGuiRender()
 {
 	MAPPER_PROFILE_FUNCTION();
 
-    ImGui::Begin("Settings");
+	ImGui::Begin("Settings");
 
 	auto stats = MapperEngine::Renderer2D::GetStats();
 	ImGui::Text("Renderer2D Stats:");
@@ -88,7 +90,8 @@ void Test2D::OnImGuiRender()
 	ImGui::Text("Indices: %d", stats.GetTotalIndexCount());
 
 	ImGui::ColorEdit4("Color", glm::value_ptr(m_Color));
-	ImGui::End();
+
+    ImGui::End();
 }
 
 void Test2D::OnEvent(MapperEngine::Event& e)
