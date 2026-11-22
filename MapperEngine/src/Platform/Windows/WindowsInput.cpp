@@ -1,29 +1,26 @@
 #include "mppch.h"
-#include "Platform/Windows/WindowsInput.h"
+#include "MapperEngine/Core/Input.h"
 
 #include "MapperEngine/Core/Application.h"
 #include <GLFW/glfw3.h>
 
 namespace MapperEngine
 {
-
-    Input* Input::s_Instance = new WindowsInput();
-
-    bool WindowsInput::IsKeyPressedImpl(KeyCode keycode)
+    bool Input::IsKeyPressed(KeyCode keycode)
     {
         auto window = static_cast<GLFWwindow*>(Application::Get().GetWindow().GetNativeWindow());
         auto status = glfwGetKey(window, keycode);
         return status == GLFW_PRESS || status == GLFW_REPEAT;
     }
 
-    bool WindowsInput::IsMouseButtonPressedImpl(KeyCode button)
+    bool Input::IsMouseButtonPressed(KeyCode button)
     {
         auto window = static_cast<GLFWwindow*>(Application::Get().GetWindow().GetNativeWindow());
         auto status = glfwGetMouseButton(window, button);
         return status == GLFW_PRESS;
     }
 
-    std::pair<float, float> WindowsInput::GetMousePositionImpl()
+    std::pair<float, float> Input::GetMousePosition()
     {
         auto window = static_cast<GLFWwindow*>(Application::Get().GetWindow().GetNativeWindow());
         double xpos, ypos;
@@ -32,17 +29,15 @@ namespace MapperEngine
         return { (float)xpos, (float)ypos };
     }
 
-    float WindowsInput::GetMouseXImpl()
+    float Input::GetMouseX()
     {
-        auto[x, y] = GetMousePositionImpl();
+        auto[x, y] = GetMousePosition();
         return x;
     }
 
-    float WindowsInput::GetMouseYImpl()
+    float Input::GetMouseY()
     {
-        auto[x, y] = GetMousePositionImpl();
+        auto[x, y] = GetMousePosition();
         return y;
     }
-
-
 }

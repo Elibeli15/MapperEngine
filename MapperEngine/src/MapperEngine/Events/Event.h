@@ -33,7 +33,6 @@ namespace MapperEngine
 
     class Event
     {
-        friend class EventDispatcher;
     public:    
         virtual ~Event() = default;
         virtual EventType GetEventType() const = 0;
@@ -46,8 +45,7 @@ namespace MapperEngine
         {
             return GetCategoryFlags() & category;
         }
-        bool IsHandled() { return Handled; }
-    protected:
+    
         bool Handled = false;
     };
 

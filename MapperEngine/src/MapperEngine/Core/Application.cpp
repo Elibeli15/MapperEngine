@@ -192,7 +192,7 @@ namespace MapperEngine
 		for (auto layer = m_LayerStack.end(); layer != m_LayerStack.begin(); )
 		{
 			(*--layer)->OnEvent(event);
-			if (event.IsHandled())
+			if (event.Handled)
 				break;
 		}
 		//MAPPER_CORE_TRACE("{}", event.ToString());

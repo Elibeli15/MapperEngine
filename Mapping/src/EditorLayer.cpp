@@ -39,19 +39,22 @@ namespace MapperEngine
 		// Update
 		{
 			MAPPER_PROFILE_SCOPE("Renderer Update");
-			m_CameraController.OnUpdate(ts);
-			
-			if (Input::IsKeyPressed(Key::F))
-			rotation += 90.0f * ts;
-			
-			if (Input::IsKeyPressed(Key::Left))
-			pos.x -= 1.0f * ts;
-			if (Input::IsKeyPressed(Key::Right))
-			pos.x += 1.0f * ts;
-			if (Input::IsKeyPressed(Key::Up))
-			pos.y += 1.0f * ts;
-			if (Input::IsKeyPressed(Key::Down))
-			pos.y -= 1.0f * ts;
+			if (m_ViewportFocused)
+			{
+				m_CameraController.OnUpdate(ts);
+				
+				if (Input::IsKeyPressed(Key::F))
+				rotation += 90.0f * ts;
+				
+				if (Input::IsKeyPressed(Key::Left))
+				pos.x -= 1.0f * ts;
+				if (Input::IsKeyPressed(Key::Right))
+				pos.x += 1.0f * ts;
+				if (Input::IsKeyPressed(Key::Up))
+				pos.y += 1.0f * ts;
+				if (Input::IsKeyPressed(Key::Down))
+				pos.y -= 1.0f * ts;
+			}
 		}
 		
 		// Render
@@ -168,6 +171,11 @@ namespace MapperEngine
 
 		ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2{ 0, 0 });
 		ImGui::Begin("Viewport");
+
+		m_ViewportFocused = ImGui::IsWindowFocused();
+		m_ViewportHovered = ImGui::IsWindowHovered();
+		Application::Get().GetLayer<ImGuiLayer>()->BlockEvents(!m_ViewportFocused || !m_ViewportHovered);
+
 		ImVec2 viewportPanelSize = ImGui::GetContentRegionAvail();
 		if (m_ViewportSize != *((glm::vec2*)&viewportPanelSize))
 		{
@@ -176,7 +184,6 @@ namespace MapperEngine
 
 			m_CameraController.OnResize(viewportPanelSize.x, viewportPanelSize.y);
 		}
-		MAPPER_WARN("Viewport Size: {0}, {1}", viewportPanelSize.x, viewportPanelSize.y);
 		ImTextureID textureID = m_Framebuffer->GetColorAttachmentRendererID();
 		ImGui::Image(textureID, ImVec2{ m_ViewportSize.x, m_ViewportSize.y }, ImVec2{ 0, 1 }, ImVec2{ 1, 0 });
 		ImGui::End();
