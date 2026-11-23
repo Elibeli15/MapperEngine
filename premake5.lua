@@ -18,6 +18,7 @@ IncludeDir["Glad"] = "MapperEngine/vendor/glad/include"
 IncludeDir["ImGui"] = "MapperEngine/vendor/imgui"
 IncludeDir["glm"] = "MapperEngine/vendor/glm"
 IncludeDir["stb_image"] = "MapperEngine/vendor/stb_image"
+IncludeDir["entt"] = "MapperEngine/vendor/EnTT/include"
 
 group "Dependencies"
         include "MapperEngine/vendor/GLFW"
@@ -56,12 +57,12 @@ project "MapperEngine"
     {
         "%{prj.name}/src",
         "%{prj.name}/vendor/spdlog/include",
-        "%{prj.name}/vendor/stb_image",
         "%{IncludeDir.GLFW}",
+        "%{IncludeDir.Glad}",
+        "%{IncludeDir.ImGui}",
         "%{IncludeDir.glm}",
         "%{IncludeDir.stb_image}",
-        "%{IncludeDir.Glad}",
-        "%{IncludeDir.ImGui}"
+        "%{IncludeDir.entt}"
     }
 
     links
@@ -130,7 +131,8 @@ project "App"
         "MapperEngine/vendor/spdlog/include",
         "MapperEngine/src",
         "MapperEngine/vendor",
-        "%{IncludeDir.glm}"
+        "%{IncludeDir.glm}",
+        "%{IncludeDir.entt}"
     }
 
     links
@@ -201,7 +203,8 @@ project "Mapping"
         "MapperEngine/vendor/spdlog/include",
         "MapperEngine/src",
         "MapperEngine/vendor",
-        "%{IncludeDir.glm}"
+        "%{IncludeDir.glm}",
+        "%{IncludeDir.entt}"
     }
 
     links

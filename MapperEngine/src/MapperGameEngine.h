@@ -14,6 +14,10 @@
 
 #include "MapperEngine/ImGui/ImGuiLayer.h"
 
+#include "MapperEngine/Scene/Scene.h"
+#include "MapperEngine/Scene/Entity.h"
+#include "MapperEngine/Scene/Components.h"
+
 //---------------------Renderer---------------------
 #include "MapperEngine/Renderer/Renderer.h"
 #include "MapperEngine/Renderer/Renderer2D.h"

@@ -18,12 +18,19 @@ namespace MapperEngine
 		
 		m_Texture = Texture2D::Create("assets/textures/Scary_Bob.png");
 		
+		m_CameraController.SetZoomLevel(5.0f);
+		
 		FramegbufferSpecification fbSpec;
 		fbSpec.Width = 1280;
 		fbSpec.Height = 720;
 		m_Framebuffer = Framebuffer::Create(fbSpec);
 		
-		m_CameraController.SetZoomLevel(5.0f);
+		m_ActiveScene = CreateRef<Scene>();
+
+		Entity square = m_ActiveScene->CreateEntity("Square");
+		square.AddComponent<SpriteRendererComponent>(glm::vec4{ 0.0f, 1.0f, 0.0f, 1.0f });
+
+		m_SquareEntity = square;
 	}
 	
 	void EditorLayer::OnDetach()
@@ -37,57 +44,19 @@ namespace MapperEngine
 		MAPPER_PROFILE_FUNCTION();
 		
 		// Update
-		{
-			MAPPER_PROFILE_SCOPE("Renderer Update");
-			if (m_ViewportFocused)
-			{
-				m_CameraController.OnUpdate(ts);
-				
-				if (Input::IsKeyPressed(Key::F))
-				rotation += 90.0f * ts;
-				
-				if (Input::IsKeyPressed(Key::Left))
-				pos.x -= 1.0f * ts;
-				if (Input::IsKeyPressed(Key::Right))
-				pos.x += 1.0f * ts;
-				if (Input::IsKeyPressed(Key::Up))
-				pos.y += 1.0f * ts;
-				if (Input::IsKeyPressed(Key::Down))
-				pos.y -= 1.0f * ts;
-			}
-		}
+		if (m_ViewportFocused)
+			m_CameraController.OnUpdate(ts);
 		
 		// Render
 		Renderer2D::ResetStats();
-		{
-			MAPPER_PROFILE_SCOPE("Renderer Prep");
-			m_Framebuffer->Bind();
-			RenderCommand::SetClearColor({0.1f, 0.1f, 0.1f, 1.0f});
-			RenderCommand::Clear();
-		}
+		m_Framebuffer->Bind();
+		RenderCommand::SetClearColor({0.1f, 0.1f, 0.1f, 1.0f});
+		RenderCommand::Clear();
 		
-		{
-			MAPPER_PROFILE_SCOPE("Renderer Draw");
-			
-			Renderer2D::BeginScene(m_CameraController.GetCamera());
-			if (Input::IsKeyPressed(Key::Space))
-			Renderer2D::DrawRotatedQuad(pos, { 0.25f, 0.25f }, glm::radians(rotation), { 0.2f, 0.3f, 0.8f, 1.0f });
-			Renderer2D::DrawRotatedQuad({ 0.0f, -0.5f, -0.2f }, { 0.5f, 0.5f }, glm::radians(45.0f), m_Color);
-			Renderer2D::DrawQuad({ 0.0f, 0.0f }, { 1.0f, 1.0f }, m_Texture);
-			Renderer2D::EndScene();
-			
-			Renderer2D::BeginScene(m_CameraController.GetCamera());
-			for (float y = -5.0f; y < 5.0f; y += 0.5f)
-			{
-				for (float x = -5.0f; x < 5.0f; x += 0.5f)
-				{
-					glm::vec4 color = { (x + 5.0f) / 10.0f, 0.4f, (y + 0.5f) / 10.0f, 0.5f };
-					Renderer2D::DrawQuad({ x, y, -0.1f }, { 0.45f, 0.45f }, color);
-				}	
-			}
-			Renderer2D::EndScene();
-			m_Framebuffer->Unbind();
-		}
+		Renderer2D::BeginScene(m_CameraController.GetCamera());
+		m_ActiveScene->OnUpdate(ts);
+		Renderer2D::EndScene();
+		m_Framebuffer->Unbind();
 	}
 	
 	void EditorLayer::OnImGuiRender()
@@ -165,7 +134,14 @@ namespace MapperEngine
 		ImGui::Text("Vertices: %d", stats.GetTotalVertexCount());
 		ImGui::Text("Indices: %d", stats.GetTotalIndexCount());
 		
-		ImGui::ColorEdit4("Color", glm::value_ptr(m_Color));
+		if (m_SquareEntity)
+		{
+			ImGui::Separator();
+			ImGui::Text("%s", m_SquareEntity.GetComponent<TagComponent>().Tag.c_str());
+			auto& squareColor = m_SquareEntity.GetComponent<SpriteRendererComponent>().Color;
+			ImGui::ColorEdit4("Color", glm::value_ptr(squareColor));
+			ImGui::Separator();
+		}
 
 		ImGui::End();
 
