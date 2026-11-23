@@ -1,4 +1,4 @@
-workspace "2D-GameEngine"
+workspace "MapperEngine"
     architecture "x64"
     startproject "Mapping"
 
