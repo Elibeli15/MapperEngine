@@ -6,6 +6,8 @@
 #include "MapperEngine/Events/InputEvents.h"
 #include "MapperEngine/Events/WindowEvents.h"
 
+#include <glm/glm.hpp>
+
 namespace MapperEngine
 {
     struct OrthographicCameraBounds
@@ -13,8 +15,8 @@ namespace MapperEngine
         float Left, Right;
         float Bottom, Top;
 
-        float GetWidth() { return Right - Left; }
-        float GetHeight() { return Top - Bottom; }
+        float GetWidth() const { return Right - Left; }
+        float GetHeight() const { return Top - Bottom; }
     };
 
     class OrthographicCameraController
@@ -34,13 +36,15 @@ namespace MapperEngine
         void SetZoomLevel(float level) { m_ZoomLevel = level; CalculateView(); }
 
         const OrthographicCameraBounds& GetBounds() const { return m_Bounds; }
+
+        float GetAspectRatio() const { return m_AspectRatio; }
     private:
         void CalculateView();
 
         bool OnMouseScrolled(MouseScrolledEvent& e);
         bool OnWindowResized(WindowResizeEvent& e);
     private:
-        float m_AspectRatio;
+        float m_AspectRatio = 1.0f;
         float m_ZoomLevel = 1.0f;
         OrthographicCameraBounds m_Bounds;
         OrthographicCamera m_Camera;

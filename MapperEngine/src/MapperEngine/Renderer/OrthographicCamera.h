@@ -7,9 +7,11 @@ namespace MapperEngine
     class OrthographicCamera
     {
     public:
-        OrthographicCamera(float left, float right, float bottom, float top);
+        OrthographicCamera();
+        OrthographicCamera(const glm::mat4& projection);
+        OrthographicCamera(float left, float right, float bottom, float top, float nearClip = -1.0f, float farClip = 1.0f);
         
-        void SetProjection(float left, float right, float bottom, float top);
+        void SetProjection(float left, float right, float bottom, float top, float nearClip = -1.0f, float farClip = 1.0f);
 
         const glm::vec3& GetPosition() const { return m_Position; }
         void SetPosition(const glm::vec3& position) { m_Position = position; RecalculateViewMatrix(); }

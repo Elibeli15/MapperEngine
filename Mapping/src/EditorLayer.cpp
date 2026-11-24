@@ -8,17 +8,13 @@ namespace MapperEngine
 
 	
 	EditorLayer::EditorLayer()
-    : Layer("Test2D"), m_CameraController(1280.0f / 720.0f, true)
+    : Layer("Test2D"), m_CameraController(1280.0f / 720.0f)
 	{
 	}
 	
 	void EditorLayer::OnAttach()
 	{
 		MAPPER_PROFILE_FUNCTION();
-		
-		m_Texture = Texture2D::Create("assets/textures/Scary_Bob.png");
-		
-		m_CameraController.SetZoomLevel(5.0f);
 		
 		FramegbufferSpecification fbSpec;
 		fbSpec.Width = 1280;
@@ -31,6 +27,9 @@ namespace MapperEngine
 		square.AddComponent<SpriteRendererComponent>(glm::vec4{ 0.0f, 1.0f, 0.0f, 1.0f });
 
 		m_SquareEntity = square;
+
+		m_CameraEntity = m_ActiveScene->CreateEntity("Camera Entity");
+		m_CameraEntity.AddComponent<CameraComponent>();
 	}
 	
 	void EditorLayer::OnDetach()
@@ -43,6 +42,16 @@ namespace MapperEngine
 	{
 		MAPPER_PROFILE_FUNCTION();
 		
+		// Resize
+		if (FramegbufferSpecification spec = m_Framebuffer->GetSpecification();
+			m_ViewportSize.x > 0.0f && m_ViewportSize.y > 0.0f && 
+			(spec.Width != m_ViewportSize.x || spec.Height != m_ViewportSize.y))
+		{
+			m_Framebuffer->Resize((uint32_t)m_ViewportSize.x, (uint32_t)m_ViewportSize.y);
+			m_CameraController.OnResize(m_ViewportSize.x, m_ViewportSize.y);
+			m_ActiveScene->OnViewportResize(m_ViewportSize.x, m_ViewportSize.y);
+		}
+		
 		// Update
 		if (m_ViewportFocused)
 			m_CameraController.OnUpdate(ts);
@@ -53,9 +62,12 @@ namespace MapperEngine
 		RenderCommand::SetClearColor({0.1f, 0.1f, 0.1f, 1.0f});
 		RenderCommand::Clear();
 		
-		Renderer2D::BeginScene(m_CameraController.GetCamera());
 		m_ActiveScene->OnUpdate(ts);
-		Renderer2D::EndScene();
+
+		// Renderer2D::BeginScene(m_CameraController.GetCamera());
+		// Renderer2D::DrawQuad({ 0.0f, 0.0f }, { 2.0f, 2.0f }, { 1.0f, 0.0f, 1.0f, 1.0f });
+		// Renderer2D::EndScene();
+
 		m_Framebuffer->Unbind();
 	}
 	
@@ -153,13 +165,7 @@ namespace MapperEngine
 		Application::Get().GetLayer<ImGuiLayer>()->BlockEvents(!m_ViewportFocused || !m_ViewportHovered);
 
 		ImVec2 viewportPanelSize = ImGui::GetContentRegionAvail();
-		if (m_ViewportSize != *((glm::vec2*)&viewportPanelSize))
-		{
-			m_Framebuffer->Resize(viewportPanelSize.x, viewportPanelSize.y);
-			m_ViewportSize = { viewportPanelSize.x, viewportPanelSize.y };
-
-			m_CameraController.OnResize(viewportPanelSize.x, viewportPanelSize.y);
-		}
+		m_ViewportSize = { viewportPanelSize.x, viewportPanelSize.y };
 		ImTextureID textureID = m_Framebuffer->GetColorAttachmentRendererID();
 		ImGui::Image(textureID, ImVec2{ m_ViewportSize.x, m_ViewportSize.y }, ImVec2{ 0, 1 }, ImVec2{ 1, 0 });
 		ImGui::End();

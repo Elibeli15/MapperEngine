@@ -6,8 +6,9 @@
 
 namespace MapperEngine
 {
+
     OrthographicCameraController::OrthographicCameraController(float aspectRatio, bool rotation)
-        : m_AspectRatio(aspectRatio), m_Bounds(-m_AspectRatio * m_ZoomLevel, m_AspectRatio * m_ZoomLevel, -m_ZoomLevel, m_ZoomLevel), m_Camera(m_Bounds.Left, m_Bounds.Right, m_Bounds.Bottom, m_Bounds.Top), m_Rotation(rotation)
+        : m_AspectRatio(aspectRatio), m_Bounds(-m_AspectRatio * m_ZoomLevel * 0.5f, m_AspectRatio * m_ZoomLevel * 0.5f, -m_ZoomLevel * 0.5f, m_ZoomLevel * 0.5f), m_Camera(m_Bounds.Left, m_Bounds.Right, m_Bounds.Bottom, m_Bounds.Top), m_Rotation(rotation)
     {
     }
 
@@ -51,7 +52,7 @@ namespace MapperEngine
 
     void OrthographicCameraController::CalculateView()
     {
-        m_Bounds = { -m_AspectRatio * m_ZoomLevel, m_AspectRatio * m_ZoomLevel, -m_ZoomLevel, m_ZoomLevel };
+        m_Bounds = { -m_AspectRatio * m_ZoomLevel * 0.5f, m_AspectRatio * m_ZoomLevel * 0.5f, -m_ZoomLevel * 0.5f, m_ZoomLevel * 0.5f };
         m_Camera.SetProjection(m_Bounds.Left, m_Bounds.Right, m_Bounds.Bottom, m_Bounds.Top);
     }
 

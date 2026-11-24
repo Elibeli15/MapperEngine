@@ -2,6 +2,8 @@
 
 #include <glm/glm.hpp>
 
+#include "MapperEngine/Scene/SceneCamera.h"
+
 namespace MapperEngine
 {
     struct TagComponent
@@ -35,5 +37,15 @@ namespace MapperEngine
         SpriteRendererComponent(const SpriteRendererComponent&) = default;
         SpriteRendererComponent(const glm::vec4& color)
             : Color(color) {}
+    };
+
+    struct CameraComponent
+    {
+        SceneCamera Camera;
+        bool Primary = true;
+        bool FixedAspectRatio = false;
+
+        CameraComponent() = default;
+        CameraComponent(const CameraComponent&) = default;
     };
 }
