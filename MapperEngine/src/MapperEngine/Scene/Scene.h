@@ -14,9 +14,13 @@ namespace MapperEngine
         ~Scene();
 
         Entity CreateEntity(const std::string& name = std::string());
+        void DestroyEntity(Entity entity);
 
         void OnUpdate(Timestep ts);
         void OnViewportResize(float width, float height);
+    private:
+        template<typename T>
+        void OnComponentAdded(Entity entity, T& component);
     private:
         entt::registry m_Registry;
         float m_ViewportWidth = 0.0f, m_ViewportHeight = 0.0f;
