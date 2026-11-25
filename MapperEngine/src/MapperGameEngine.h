@@ -16,8 +16,8 @@
 
 #include "MapperEngine/Scene/Scene.h"
 #include "MapperEngine/Scene/Entity.h"
+#include "MapperEngine/Scene/ScriptableEntity.h"
 #include "MapperEngine/Scene/Components.h"
-#include "MapperEngine/Scene/SceneCamera.h"
 
 //---------------------Renderer---------------------
 #include "MapperEngine/Renderer/Renderer.h"

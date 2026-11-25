@@ -12,6 +12,7 @@ namespace MapperEngine
         static void Shutdown();
 
         static void BeginScene(const OrthographicCamera& camera);
+        static void BeginScene(const OrthographicCamera& camera, const glm::mat4& transform);
         static void EndScene();
         static void Flush();
 

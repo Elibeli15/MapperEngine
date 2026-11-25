@@ -1,8 +1,6 @@
 #pragma once
 #include "entt.hpp"
 
-#include "MapperEngine/Scene/Components.h"
-
 #include "MapperEngine/Core/Timestep.h"
 
 namespace MapperEngine
@@ -24,5 +22,6 @@ namespace MapperEngine
         float m_ViewportWidth = 0.0f, m_ViewportHeight = 0.0f;
 
         friend class Entity;
+        friend class SceneHierarchyPanel;
     };
 }

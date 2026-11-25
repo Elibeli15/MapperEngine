@@ -2,6 +2,8 @@
 #include "Scene.h"
 
 #include "MapperEngine/Renderer/Renderer2D.h"
+
+#include "MapperEngine/Scene/Components.h"
 #include "MapperEngine/Scene/Entity.h"
 
 namespace MapperEngine
@@ -25,7 +27,24 @@ namespace MapperEngine
 
     void Scene::OnUpdate(Timestep ts)
     {
-        OrthographicCamera* mainCamera = nullptr;
+        // Update scripts
+        {
+            m_Registry.view<NativeScriptComponent>().each([=, this](auto entity, auto& nsc)
+            {
+                if (!nsc.Instance)
+                {
+                    nsc.Instance = nsc.InstantiateScript();
+                    nsc.Instance->m_Entity = Entity{ entity, this };
+                    nsc.Instance->OnCreate();
+                }
+
+                nsc.Instance->OnUpdate(ts);
+            });
+        }
+
+        // Render 2D
+        SceneCamera* mainCamera = nullptr;
+        glm::mat4* cameraTransform = nullptr;
         {
             auto view = m_Registry.view<TransformComponent, CameraComponent>();
             for (auto entity : view)
@@ -34,6 +53,7 @@ namespace MapperEngine
                 if (camera.Primary)
                 {
                     mainCamera = &camera.Camera;
+                    cameraTransform = &transform.Transform;
                     break;
                 }
             }
@@ -41,7 +61,7 @@ namespace MapperEngine
 
         if (mainCamera)
         {
-            Renderer2D::BeginScene(*mainCamera);
+            Renderer2D::BeginScene(*mainCamera, *cameraTransform);
 
             auto group = m_Registry.group<TransformComponent>(entt::get<SpriteRendererComponent>);
             for (auto entity : group)

@@ -2,6 +2,8 @@
 
 #include <memory>
 
+#include "MapperEngine/Core/Log.h"
+
 #ifdef _WIN32
     #ifdef _WIN64
         #define MAPPER_PLATFORM_WINDOWS
