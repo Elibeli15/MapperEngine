@@ -1,5 +1,14 @@
 #pragma once
 
+#include "MapperEngine/Core/PlatformDetection.h"
+
+#ifdef MAPPER_PLATFORM_WINDOWS
+	#ifndef NOMINMAX
+		// See github.com/skypjack/entt/wiki/Frequently-Asked-Questions#warning-c4003-the-min-the-max-and-the-macro
+		#define NOMINMAX
+	#endif
+#endif
+
 #include <iostream>
 #include <memory>
 #include <utility>
@@ -7,15 +16,15 @@
 #include <functional>
 #include <chrono>
 
+/*
 #include <stdexcept>
-
 #include <set>
 #include <format>
 #include <filesystem>
 #include <type_traits>
-
 #include <assert.h>
 #include <ranges>
+*/
 
 #include <string>
 #include <sstream>

@@ -7,6 +7,11 @@
 
 namespace MapperEngine
 {
+    enum EditorThemes
+    {
+        DarkTheme = 0, LightTheme = 1
+    };
+
     class ImGuiLayer : public Layer
     {
     public:
@@ -21,8 +26,15 @@ namespace MapperEngine
         void End();
 
         void BlockEvents(bool block) { m_BlockEvents = block; }
+        void SetTheme(EditorThemes theme) { m_Theme = theme; SetThemeColors(); }
+        EditorThemes GetTheme() { return m_Theme; }
+    private:
+        void SetThemeColors();
+        void SetDarkThemeColors();
+        void SetLightThemeColors();
     private:
         bool m_BlockEvents = true;
         float m_Time = 0.0f;
+        EditorThemes m_Theme = EditorThemes::DarkTheme;
     };
 }

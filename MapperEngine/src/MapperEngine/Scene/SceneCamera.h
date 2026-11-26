@@ -22,7 +22,7 @@ namespace MapperEngine
         
         float GetFarClip() const { return m_Far; }
         void SetFarClip(float farClip) { m_Far = farClip; RecalculateProjection(); }
-        private:
+    private:
         void RecalculateProjection();
     private:
         float m_Size = 10.0f;

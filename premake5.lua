@@ -19,11 +19,13 @@ IncludeDir["ImGui"] = "MapperEngine/vendor/imgui"
 IncludeDir["glm"] = "MapperEngine/vendor/glm"
 IncludeDir["stb_image"] = "MapperEngine/vendor/stb_image"
 IncludeDir["entt"] = "MapperEngine/vendor/EnTT/include"
+IncludeDir["yaml_cpp"] = "MapperEngine/vendor/yaml-cpp/include"
 
 group "Dependencies"
         include "MapperEngine/vendor/GLFW"
         include "MapperEngine/vendor/glad"
         include "MapperEngine/vendor/imgui"
+        include "MapperEngine/vendor/yaml-cpp"
 group ""
 
 project "MapperEngine"
@@ -62,7 +64,8 @@ project "MapperEngine"
         "%{IncludeDir.ImGui}",
         "%{IncludeDir.glm}",
         "%{IncludeDir.stb_image}",
-        "%{IncludeDir.entt}"
+        "%{IncludeDir.entt}",
+        "%{IncludeDir.yaml_cpp}"
     }
 
     links
@@ -70,6 +73,7 @@ project "MapperEngine"
         "GLFW",
         "Glad",
         "ImGui",
+        "yaml-cpp",
         "opengl32",
         "gdi32",
         "user32",
@@ -132,7 +136,8 @@ project "App"
         "MapperEngine/src",
         "MapperEngine/vendor",
         "%{IncludeDir.glm}",
-        "%{IncludeDir.entt}"
+        "%{IncludeDir.entt}",
+        "%{IncludeDir.yaml_cpp}"
     }
 
     links
@@ -141,6 +146,7 @@ project "App"
         "GLFW",
         "Glad",
         "ImGui",
+        "yaml-cpp",
         "opengl32",
         "gdi32",
         "user32",
@@ -204,7 +210,8 @@ project "Mapping"
         "MapperEngine/src",
         "MapperEngine/vendor",
         "%{IncludeDir.glm}",
-        "%{IncludeDir.entt}"
+        "%{IncludeDir.entt}",
+        "%{IncludeDir.yaml_cpp}"
     }
 
     links
@@ -213,6 +220,7 @@ project "Mapping"
         "GLFW",
         "Glad",
         "ImGui",
+        "yaml-cpp",
         "opengl32",
         "gdi32",
         "user32",

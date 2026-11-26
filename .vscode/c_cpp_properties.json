@@ -15,7 +15,7 @@
                 "_DEBUG",
                 "UNICODE",
                 "_UNICODE",
-                "MAPPER_BUILD_DLL",
+                "MAPPER_DEBUG",
                 "MAPPER_FMT_DEFINE",
                 "MAPPER_ENABLE_ASSERTS"
             ],
@@ -23,9 +23,10 @@
                 "${workspaceFolder}/MapperEngine/src/mppch.h"
             ],
             "windowsSdkVersion": "10.0.22621.0",
-            "compilerPath": "cl.exe",
+            "compilerPath": "g++.exe",
             "cStandard": "c17",
-            "intelliSenseMode": "windows-msvc-x64"
+            "cppStandard": "c++23",
+            "intelliSenseMode": "windows-gcc-x64"
         }
     ],
     "version": 4

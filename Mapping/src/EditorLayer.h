@@ -25,6 +25,8 @@ namespace MapperEngine
         MapperEngine::Entity m_SquareEntity;
         MapperEngine::Entity m_CameraEntity;
 
+        glm::vec4 m_BackgroundCol = {0.1f, 0.1f, 0.1f, 1.0f};
+
         bool m_ViewportFocused = false, m_ViewportHovered = false;
         glm::vec2 m_ViewportSize = { 0.0f, 0.0f };
 

@@ -12,6 +12,7 @@ ifeq ($(config),debug)
   GLFW_config = debug
   Glad_config = debug
   ImGui_config = debug
+  yaml_cpp_config = debug
   MapperEngine_config = debug
   App_config = debug
   Mapping_config = debug
@@ -20,6 +21,7 @@ else ifeq ($(config),release)
   GLFW_config = release
   Glad_config = release
   ImGui_config = release
+  yaml_cpp_config = release
   MapperEngine_config = release
   App_config = release
   Mapping_config = release
@@ -28,6 +30,7 @@ else ifeq ($(config),dist)
   GLFW_config = dist
   Glad_config = dist
   ImGui_config = dist
+  yaml_cpp_config = dist
   MapperEngine_config = dist
   App_config = dist
   Mapping_config = dist
@@ -36,13 +39,13 @@ else
   $(error "invalid configuration $(config)")
 endif
 
-PROJECTS := GLFW Glad ImGui MapperEngine App Mapping
+PROJECTS := GLFW Glad ImGui yaml-cpp MapperEngine App Mapping
 
 .PHONY: all clean help $(PROJECTS) Dependencies
 
 all: $(PROJECTS)
 
-Dependencies: GLFW Glad ImGui
+Dependencies: GLFW Glad ImGui yaml-cpp
 
 GLFW:
 ifneq (,$(GLFW_config))
@@ -62,19 +65,25 @@ ifneq (,$(ImGui_config))
 	@${MAKE} --no-print-directory -C MapperEngine/vendor/imgui -f Makefile config=$(ImGui_config)
 endif
 
-MapperEngine: GLFW Glad ImGui
+yaml-cpp:
+ifneq (,$(yaml_cpp_config))
+	@echo "==== Building yaml-cpp ($(yaml_cpp_config)) ===="
+	@${MAKE} --no-print-directory -C MapperEngine/vendor/yaml-cpp -f Makefile config=$(yaml_cpp_config)
+endif
+
+MapperEngine: GLFW Glad ImGui yaml-cpp
 ifneq (,$(MapperEngine_config))
 	@echo "==== Building MapperEngine ($(MapperEngine_config)) ===="
 	@${MAKE} --no-print-directory -C MapperEngine -f Makefile config=$(MapperEngine_config)
 endif
 
-App: MapperEngine GLFW Glad ImGui
+App: MapperEngine GLFW Glad ImGui yaml-cpp
 ifneq (,$(App_config))
 	@echo "==== Building App ($(App_config)) ===="
 	@${MAKE} --no-print-directory -C App -f Makefile config=$(App_config)
 endif
 
-Mapping: MapperEngine GLFW Glad ImGui
+Mapping: MapperEngine GLFW Glad ImGui yaml-cpp
 ifneq (,$(Mapping_config))
 	@echo "==== Building Mapping ($(Mapping_config)) ===="
 	@${MAKE} --no-print-directory -C Mapping -f Makefile config=$(Mapping_config)
@@ -84,6 +93,7 @@ clean:
 	@${MAKE} --no-print-directory -C MapperEngine/vendor/GLFW -f Makefile clean
 	@${MAKE} --no-print-directory -C MapperEngine/vendor/glad -f Makefile clean
 	@${MAKE} --no-print-directory -C MapperEngine/vendor/imgui -f Makefile clean
+	@${MAKE} --no-print-directory -C MapperEngine/vendor/yaml-cpp -f Makefile clean
 	@${MAKE} --no-print-directory -C MapperEngine -f Makefile clean
 	@${MAKE} --no-print-directory -C App -f Makefile clean
 	@${MAKE} --no-print-directory -C Mapping -f Makefile clean
@@ -102,6 +112,7 @@ help:
 	@echo "   GLFW"
 	@echo "   Glad"
 	@echo "   ImGui"
+	@echo "   yaml-cpp"
 	@echo "   MapperEngine"
 	@echo "   App"
 	@echo "   Mapping"

@@ -89,7 +89,7 @@ namespace MapperEngine
 		// Render
 		Renderer2D::ResetStats();
 		m_Framebuffer->Bind();
-		RenderCommand::SetClearColor({0.1f, 0.1f, 0.1f, 1.0f});
+		RenderCommand::SetClearColor(m_BackgroundCol);
 		RenderCommand::Clear();
 		
 		m_ActiveScene->OnUpdate(ts);
@@ -150,17 +150,29 @@ namespace MapperEngine
 		
 		// Submit the DockSpace
 		ImGuiIO& io = ImGui::GetIO();
+		ImGuiStyle& style = ImGui::GetStyle();
+		float minWinSizeX = style.WindowMinSize.x;
+		style.WindowMinSize.x = 370.0f;
 		if (io.ConfigFlags & ImGuiConfigFlags_DockingEnable)
 		{
 			ImGuiID dockspace_id = ImGui::GetID("MyDockSpace");
 			ImGui::DockSpace(dockspace_id, ImVec2(0.0f, 0.0f), dockspace_flags);
 		}
+
+		style.WindowMinSize.x = minWinSizeX;
 		
 		if (ImGui::BeginMenuBar())
 		{
 			if (ImGui::BeginMenu("File"))
 			{
 				if (ImGui::MenuItem("Exit")) Application::Get().Stop();
+				ImGui::EndMenu();
+			}
+			
+			if (ImGui::BeginMenu("Themes"))
+			{
+				if (ImGui::MenuItem("Dark Theme")) Application::Get().GetLayer<ImGuiLayer>()->SetTheme(EditorThemes::DarkTheme);
+				if (ImGui::MenuItem("Light Theme")) Application::Get().GetLayer<ImGuiLayer>()->SetTheme(EditorThemes::LightTheme);
 				ImGui::EndMenu();
 			}
 			
@@ -177,6 +189,7 @@ namespace MapperEngine
 		ImGui::Text("Quads: %d", stats.QuadCount);
 		ImGui::Text("Vertices: %d", stats.GetTotalVertexCount());
 		ImGui::Text("Indices: %d", stats.GetTotalIndexCount());
+		ImGui::ColorEdit4("Background Color", glm::value_ptr(m_BackgroundCol));
 
 		ImGui::End();
 
@@ -193,7 +206,6 @@ namespace MapperEngine
 		ImGui::Image(textureID, ImVec2{ m_ViewportSize.x, m_ViewportSize.y }, ImVec2{ 0, 1 }, ImVec2{ 1, 0 });
 		ImGui::End();
 		ImGui::PopStyleVar();
-
 		
 		ImGui::End();
 	}
