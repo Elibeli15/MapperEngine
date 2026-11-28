@@ -155,6 +155,8 @@ namespace MapperEngine
 		colors[ImGuiCol_TitleBg] = ImVec4{ 0.15f, 0.1505f, 0.151f, 1.0f };
 		colors[ImGuiCol_TitleBgActive] = ImVec4{ 0.15f, 0.1505f, 0.151f, 1.0f };
 		colors[ImGuiCol_TitleBgCollapsed] = ImVec4{ 0.15f, 0.1505f, 0.151f, 1.0f };
+
+        colors[ImGuiCol_CheckMark] = ImVec4{ 0.26f, 0.59f, 0.98f, 1.00f };
     }
 
     void ImGuiLayer::SetLightThemeColors()
@@ -190,5 +192,7 @@ namespace MapperEngine
 		colors[ImGuiCol_TitleBg] = ImVec4{ 0.75f, 0.7505f, 0.751f, 1.0f };
 		colors[ImGuiCol_TitleBgActive] = ImVec4{ 0.75f, 0.7505f, 0.751f, 1.0f };
 		colors[ImGuiCol_TitleBgCollapsed] = ImVec4{ 0.75f, 0.7505f, 0.751f, 1.0f };
+
+        colors[ImGuiCol_CheckMark] = ImVec4{ 0.16f, 0.49f, 0.78f, 1.00f };
     }
 }

@@ -26,6 +26,7 @@ namespace MapperEngine
         float m_ViewportWidth = 0.0f, m_ViewportHeight = 0.0f;
 
         friend class Entity;
+        friend class SceneSerializer;
         friend class SceneHierarchyPanel;
     };
 }

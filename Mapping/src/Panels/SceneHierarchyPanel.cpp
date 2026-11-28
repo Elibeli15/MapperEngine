@@ -6,6 +6,9 @@
 
 #include "MapperEngine/Scene/Components.h"
 
+#include "MapperEngine/Core/Application.h"
+#include "MapperEngine/ImGui/ImGuiLayer.h"
+
 namespace MapperEngine
 {
     SceneHierarchyPanel::SceneHierarchyPanel(const Ref<Scene>& context)
@@ -16,6 +19,7 @@ namespace MapperEngine
     void SceneHierarchyPanel::SetContext(const Ref<Scene>& context)
     {
         m_Context = context;
+        m_SelectionContext = {};
     }
 
     void SceneHierarchyPanel::OnImguiRender()
@@ -103,9 +107,14 @@ namespace MapperEngine
         float lineHeight = GImGui->Font->FontSize + GImGui->Style.FramePadding.y * 2.0f;
         ImVec2 buttonSize = { lineHeight + 3.0f, lineHeight };
 
-        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4{ 0.8f, 0.1f, 0.15f, 1.0f });
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4{ 0.9f, 0.2f, 0.2f, 1.0f });
-        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4{ 0.8f, 0.1f, 0.15f, 1.0f });
+        float lightMode = 0.1f;
+        EditorThemes theme = Application::Get().GetLayer<ImGuiLayer>()->GetTheme();
+        if (theme != EditorThemes::LightTheme)
+            lightMode = 0.0f;
+
+        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4{ 0.8f + lightMode, 0.1f + lightMode, 0.15f + lightMode, 1.0f });
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4{ 0.9f + lightMode, 0.2f + lightMode, 0.2f + lightMode, 1.0f });
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4{ 0.8f + lightMode, 0.1f + lightMode, 0.15f + lightMode, 1.0f });
         ImGui::PushFont(boldFont);
         if (ImGui::Button("X", buttonSize))
             values.x = resetValue;
@@ -117,9 +126,9 @@ namespace MapperEngine
         ImGui::PopItemWidth();
         ImGui::SameLine();
 
-        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4{ 0.2f, 0.7f, 0.2f, 1.0f });
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4{ 0.3f, 0.8f, 0.3f, 1.0f });
-        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4{ 0.2f, 0.7f, 0.2f, 1.0f });
+        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4{ 0.2f + lightMode, 0.7f + lightMode, 0.2f + lightMode, 1.0f });
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4{ 0.3f + lightMode, 0.8f + lightMode, 0.3f + lightMode, 1.0f });
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4{ 0.2f + lightMode, 0.7f + lightMode, 0.2f + lightMode, 1.0f });
         ImGui::PushFont(boldFont);
         if (ImGui::Button("Y", buttonSize))
             values.y = resetValue;
@@ -131,9 +140,9 @@ namespace MapperEngine
         ImGui::PopItemWidth();
         ImGui::SameLine();
 
-        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4{ 0.1f, 0.25f, 0.8f, 1.0f });
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4{ 0.2f, 0.35f, 0.9f, 1.0f });
-        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4{ 0.1f, 0.25f, 0.8f, 1.0f });
+        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4{ 0.1f + lightMode, 0.25f + lightMode, 0.8f + lightMode, 1.0f });
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4{ 0.2f + lightMode, 0.35f + lightMode, 0.9f + lightMode, 1.0f });
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4{ 0.1f + lightMode, 0.25f + lightMode, 0.8f + lightMode, 1.0f });
         ImGui::PushFont(boldFont);
         if (ImGui::Button("Z", buttonSize))
             values.z = resetValue;

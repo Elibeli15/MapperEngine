@@ -17,7 +17,8 @@
                 "_UNICODE",
                 "MAPPER_DEBUG",
                 "MAPPER_FMT_DEFINE",
-                "MAPPER_ENABLE_ASSERTS"
+                "MAPPER_ENABLE_ASSERTS",
+                "YAML_CPP_STATIC_DEFINE"
             ],
             "forcedInclude": [
                 "${workspaceFolder}/MapperEngine/src/mppch.h"

@@ -52,7 +52,8 @@ project "MapperEngine"
 
     defines
     {
-        "_CRT_SECURE_NO_WARNINGS"
+        "_CRT_SECURE_NO_WARNINGS",
+        "YAML_CPP_STATIC_DEFINE"
     }
     
     includedirs
@@ -147,6 +148,7 @@ project "App"
         "Glad",
         "ImGui",
         "yaml-cpp",
+        "comdlg32",
         "opengl32",
         "gdi32",
         "user32",
@@ -221,6 +223,7 @@ project "Mapping"
         "Glad",
         "ImGui",
         "yaml-cpp",
+        "comdlg32",
         "opengl32",
         "gdi32",
         "user32",

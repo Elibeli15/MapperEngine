@@ -38,7 +38,7 @@ ifeq ($(config),debug)
 TARGETDIR = ../bin/Debug-windows-x86_64/MapperEngine
 TARGET = $(TARGETDIR)/MapperEngine.lib
 OBJDIR = ../bin-int/Debug-windows-x86_64/MapperEngine
-DEFINES += -D_CRT_SECURE_NO_WARNINGS -DMAPPER_FMT_DEFINE -DMAPPER_DEBUG
+DEFINES += -D_CRT_SECURE_NO_WARNINGS -DYAML_CPP_STATIC_DEFINE -DMAPPER_FMT_DEFINE -DMAPPER_DEBUG
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -g
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -g -std=c++20
 LIBS += vendor/GLFW/bin/Debug-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Debug-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Debug-windows-x86_64/ImGui/ImGui.lib vendor/yaml-cpp/bin/Debug-windows-x86_64/yaml-cpp/yaml-cpp.lib -lopengl32 -lgdi32 -luser32 -lkernel32
@@ -49,7 +49,7 @@ else ifeq ($(config),release)
 TARGETDIR = ../bin/Release-windows-x86_64/MapperEngine
 TARGET = $(TARGETDIR)/MapperEngine.lib
 OBJDIR = ../bin-int/Release-windows-x86_64/MapperEngine
-DEFINES += -D_CRT_SECURE_NO_WARNINGS -DMAPPER_FMT_DEFINE -DMAPPER_RELEASE
+DEFINES += -D_CRT_SECURE_NO_WARNINGS -DYAML_CPP_STATIC_DEFINE -DMAPPER_FMT_DEFINE -DMAPPER_RELEASE
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
 LIBS += vendor/GLFW/bin/Release-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Release-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Release-windows-x86_64/ImGui/ImGui.lib vendor/yaml-cpp/bin/Release-windows-x86_64/yaml-cpp/yaml-cpp.lib -lopengl32 -lgdi32 -luser32 -lkernel32
@@ -60,7 +60,7 @@ else ifeq ($(config),dist)
 TARGETDIR = ../bin/Dist-windows-x86_64/MapperEngine
 TARGET = $(TARGETDIR)/MapperEngine.lib
 OBJDIR = ../bin-int/Dist-windows-x86_64/MapperEngine
-DEFINES += -D_CRT_SECURE_NO_WARNINGS -DMAPPER_FMT_DEFINE -DMAPPER_DIST
+DEFINES += -D_CRT_SECURE_NO_WARNINGS -DYAML_CPP_STATIC_DEFINE -DMAPPER_FMT_DEFINE -DMAPPER_DIST
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2 -std=c++20
 LIBS += vendor/GLFW/bin/Dist-windows-x86_64/GLFW/GLFW.lib vendor/glad/bin/Dist-windows-x86_64/Glad/Glad.lib vendor/imgui/bin/Dist-windows-x86_64/ImGui/ImGui.lib vendor/yaml-cpp/bin/Dist-windows-x86_64/yaml-cpp/yaml-cpp.lib -lopengl32 -lgdi32 -luser32 -lkernel32
@@ -104,11 +104,13 @@ GENERATED += $(OBJDIR)/Renderer2D.o
 GENERATED += $(OBJDIR)/RendererAPI.o
 GENERATED += $(OBJDIR)/Scene.o
 GENERATED += $(OBJDIR)/SceneCamera.o
+GENERATED += $(OBJDIR)/SceneSerializer.o
 GENERATED += $(OBJDIR)/Shader.o
 GENERATED += $(OBJDIR)/Texture.o
 GENERATED += $(OBJDIR)/VertexArray.o
 GENERATED += $(OBJDIR)/Window.o
 GENERATED += $(OBJDIR)/WindowsInput.o
+GENERATED += $(OBJDIR)/WindowsPlatformUtils.o
 GENERATED += $(OBJDIR)/WindowsWindow.o
 GENERATED += $(OBJDIR)/stb_image.o
 OBJECTS += $(OBJDIR)/Application.o
@@ -136,11 +138,13 @@ OBJECTS += $(OBJDIR)/Renderer2D.o
 OBJECTS += $(OBJDIR)/RendererAPI.o
 OBJECTS += $(OBJDIR)/Scene.o
 OBJECTS += $(OBJDIR)/SceneCamera.o
+OBJECTS += $(OBJDIR)/SceneSerializer.o
 OBJECTS += $(OBJDIR)/Shader.o
 OBJECTS += $(OBJDIR)/Texture.o
 OBJECTS += $(OBJDIR)/VertexArray.o
 OBJECTS += $(OBJDIR)/Window.o
 OBJECTS += $(OBJDIR)/WindowsInput.o
+OBJECTS += $(OBJDIR)/WindowsPlatformUtils.o
 OBJECTS += $(OBJDIR)/WindowsWindow.o
 OBJECTS += $(OBJDIR)/stb_image.o
 
@@ -272,6 +276,9 @@ $(OBJDIR)/Scene.o: src/MapperEngine/Scene/Scene.cpp
 $(OBJDIR)/SceneCamera.o: src/MapperEngine/Scene/SceneCamera.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/SceneSerializer.o: src/MapperEngine/Scene/SceneSerializer.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/OpenGLBuffer.o: src/Platform/OpenGL/OpenGLBuffer.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
@@ -294,6 +301,9 @@ $(OBJDIR)/OpenGLVertexArray.o: src/Platform/OpenGL/OpenGLVertexArray.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/WindowsInput.o: src/Platform/Windows/WindowsInput.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/WindowsPlatformUtils.o: src/Platform/Windows/WindowsPlatformUtils.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) -include $(PCH_PLACEHOLDER) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/WindowsWindow.o: src/Platform/Windows/WindowsWindow.cpp
