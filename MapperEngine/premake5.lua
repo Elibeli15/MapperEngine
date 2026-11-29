@@ -17,8 +17,8 @@ project "MapperEngine"
 		"vendor/stb_image/**.cpp",
 		"vendor/glm/glm/**.hpp",
 		"vendor/glm/glm/**.inl",
-		"vendor/ImGuizmo/ImGuizmo.h",
-		"vendor/ImGuizmo/ImGuizmo.cpp"
+		"vendor/ImGuizmo/src/ImGuizmo.h",
+		"vendor/ImGuizmo/src/ImGuizmo.cpp"
     }
 
     defines

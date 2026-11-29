@@ -20,7 +20,7 @@ IncludeDir["glm"] = "%{wks.location}/MapperEngine/vendor/glm"
 IncludeDir["stb_image"] = "%{wks.location}/MapperEngine/vendor/stb_image"
 IncludeDir["entt"] = "%{wks.location}/MapperEngine/vendor/EnTT/include"
 IncludeDir["yaml_cpp"] = "%{wks.location}/MapperEngine/vendor/yaml-cpp/include"
-IncludeDir["ImGuizmo"] = "%{wks.location}/MapperEngine/vendor/ImGuizmo"
+IncludeDir["ImGuizmo"] = "%{wks.location}/MapperEngine/vendor/ImGuizmo/src"
 
 group "Dependencies"
         include "MapperEngine/vendor/GLFW"

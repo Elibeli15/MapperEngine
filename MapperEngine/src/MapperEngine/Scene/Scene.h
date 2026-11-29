@@ -18,6 +18,8 @@ namespace MapperEngine
 
         void OnUpdate(Timestep ts);
         void OnViewportResize(float width, float height);
+
+        Entity GetPrimaryCameraEntity();
     private:
         template<typename T>
         void OnComponentAdded(Entity entity, T& component);

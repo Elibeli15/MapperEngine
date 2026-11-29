@@ -19,7 +19,7 @@ endif
 # #############################################
 
 RESCOMP = windres
-INCLUDES += -I../../MapperEngine/vendor/spdlog/include -I../../MapperEngine/src -I../../MapperEngine/vendor -I../../MapperEngine/vendor/glm -I../../MapperEngine/vendor/EnTT/include -I../../MapperEngine/vendor/yaml-cpp/include
+INCLUDES += -I../../MapperEngine/vendor/spdlog/include -I../../MapperEngine/src -I../../MapperEngine/vendor -I../../MapperEngine/vendor/glm -I../../MapperEngine/vendor/EnTT/include -I../../MapperEngine/vendor/yaml-cpp/include -I../../MapperEngine/vendor/ImGuizmo/src
 FORCE_INCLUDE +=
 ALL_CPPFLAGS += $(CPPFLAGS) -MD -MP $(DEFINES) $(INCLUDES)
 ALL_RESFLAGS += $(RESFLAGS) $(DEFINES) $(INCLUDES)
