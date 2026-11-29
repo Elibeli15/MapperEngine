@@ -14,8 +14,8 @@ ifeq ($(config),debug)
   ImGui_config = debug
   yaml_cpp_config = debug
   MapperEngine_config = debug
-  App_config = debug
   Mapping_config = debug
+  App_config = debug
 
 else ifeq ($(config),release)
   GLFW_config = release
@@ -23,8 +23,8 @@ else ifeq ($(config),release)
   ImGui_config = release
   yaml_cpp_config = release
   MapperEngine_config = release
-  App_config = release
   Mapping_config = release
+  App_config = release
 
 else ifeq ($(config),dist)
   GLFW_config = dist
@@ -32,20 +32,26 @@ else ifeq ($(config),dist)
   ImGui_config = dist
   yaml_cpp_config = dist
   MapperEngine_config = dist
-  App_config = dist
   Mapping_config = dist
+  App_config = dist
 
 else
   $(error "invalid configuration $(config)")
 endif
 
-PROJECTS := GLFW Glad ImGui yaml-cpp MapperEngine App Mapping
+PROJECTS := GLFW Glad ImGui yaml-cpp MapperEngine Mapping App
 
-.PHONY: all clean help $(PROJECTS) Dependencies
+.PHONY: all clean help $(PROJECTS) Core Dependencies Misc Tools
 
 all: $(PROJECTS)
 
+Core: MapperEngine
+
 Dependencies: GLFW Glad ImGui yaml-cpp
+
+Misc: App
+
+Tools: Mapping
 
 GLFW:
 ifneq (,$(GLFW_config))
@@ -77,16 +83,16 @@ ifneq (,$(MapperEngine_config))
 	@${MAKE} --no-print-directory -C MapperEngine -f Makefile config=$(MapperEngine_config)
 endif
 
-App: MapperEngine GLFW Glad ImGui yaml-cpp
-ifneq (,$(App_config))
-	@echo "==== Building App ($(App_config)) ===="
-	@${MAKE} --no-print-directory -C App -f Makefile config=$(App_config)
-endif
-
 Mapping: MapperEngine GLFW Glad ImGui yaml-cpp
 ifneq (,$(Mapping_config))
 	@echo "==== Building Mapping ($(Mapping_config)) ===="
-	@${MAKE} --no-print-directory -C Mapping -f Makefile config=$(Mapping_config)
+	@${MAKE} --no-print-directory -C Mapping/Mapping -f Makefile config=$(Mapping_config)
+endif
+
+App: MapperEngine GLFW Glad ImGui yaml-cpp
+ifneq (,$(App_config))
+	@echo "==== Building App ($(App_config)) ===="
+	@${MAKE} --no-print-directory -C App/App -f Makefile config=$(App_config)
 endif
 
 clean:
@@ -95,8 +101,8 @@ clean:
 	@${MAKE} --no-print-directory -C MapperEngine/vendor/imgui -f Makefile clean
 	@${MAKE} --no-print-directory -C MapperEngine/vendor/yaml-cpp -f Makefile clean
 	@${MAKE} --no-print-directory -C MapperEngine -f Makefile clean
-	@${MAKE} --no-print-directory -C App -f Makefile clean
-	@${MAKE} --no-print-directory -C Mapping -f Makefile clean
+	@${MAKE} --no-print-directory -C Mapping/Mapping -f Makefile clean
+	@${MAKE} --no-print-directory -C App/App -f Makefile clean
 
 help:
 	@echo "Usage: make [config=name] [target]"
@@ -114,7 +120,7 @@ help:
 	@echo "   ImGui"
 	@echo "   yaml-cpp"
 	@echo "   MapperEngine"
-	@echo "   App"
 	@echo "   Mapping"
+	@echo "   App"
 	@echo ""
 	@echo "For more information, see https://github.com/premake/premake-core/wiki"
