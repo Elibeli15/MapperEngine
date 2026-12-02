@@ -3,6 +3,8 @@
 #include "MapperEngine/Renderer/OrthographicCamera.h"
 #include "MapperEngine/Renderer/Texture.h"
 
+#include "MapperEngine/Renderer/EditorCamera.h"
+
 namespace MapperEngine
 {
     class Renderer2D
@@ -11,6 +13,7 @@ namespace MapperEngine
         static void Init();
         static void Shutdown();
 
+        static void BeginScene(const EditorCamera& camera);
         static void BeginScene(const OrthographicCamera& camera);
         static void BeginScene(const OrthographicCamera& camera, const glm::mat4& transform);
         static void EndScene();

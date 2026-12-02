@@ -108,12 +108,22 @@ namespace MapperEngine
         MAPPER_PROFILE_FUNCTION();
     }
 
+    void Renderer2D::BeginScene(const EditorCamera& camera)
+    {
+        MAPPER_PROFILE_FUNCTION();
+
+        s_Data.TextureShader->Bind();
+        s_Data.TextureShader->SetMat4("u_ViewProjection", camera.GetViewProjection());
+
+        StartBatch();
+    }
+
     void Renderer2D::BeginScene(const OrthographicCamera& camera)
     {   
         MAPPER_PROFILE_FUNCTION();
 
         s_Data.TextureShader->Bind();
-        s_Data.TextureShader->SetMat4("u_ViewProjection", camera.GetViewProjectionMatrix());
+        s_Data.TextureShader->SetMat4("u_ViewProjection", camera.GetViewProjection());
 
         StartBatch();
     }
@@ -122,7 +132,7 @@ namespace MapperEngine
     {   
         MAPPER_PROFILE_FUNCTION();
 
-        glm::mat4 viewProj = camera.GetProjectionMatrix() * glm::inverse(transform);
+        glm::mat4 viewProj = camera.GetProjection() * glm::inverse(transform);
 
         s_Data.TextureShader->Bind();
         s_Data.TextureShader->SetMat4("u_ViewProjection", viewProj);

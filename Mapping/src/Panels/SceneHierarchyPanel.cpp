@@ -241,10 +241,11 @@ namespace MapperEngine
         DrawComponent<TransformComponent>("Transform", entity, [](auto& component)
         {
             DrawVec3Control("Position", component.Translation);
-                glm::vec3 rotation = glm::degrees(component.Rotation);
-                DrawVec3Control("Rotation", rotation);
-                component.Rotation = glm::radians(rotation);
-                DrawVec3Control("Scale", component.Scale, 1.0f);
+            glm::vec3 rotation = glm::degrees(component.Rotation);
+            DrawVec3Control("Rotation", rotation);
+            component.Rotation = glm::radians(rotation);
+            DrawVec3Control("Scale", component.Scale, 1.0f);
+            ImGui::Checkbox("Local", &component.local);
         });
 
         DrawComponent<CameraComponent>("Camera", entity, [](auto& component)

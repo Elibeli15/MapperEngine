@@ -1,7 +1,8 @@
 #pragma once
 #include <MapperGameEngine.h>
-
 #include "Panels/SceneHierarchyPanel.h"
+
+#include "MapperEngine/Renderer/EditorCamera.h"
 
 namespace MapperEngine
 {    
@@ -24,12 +25,13 @@ namespace MapperEngine
         void OpenScene();
         void SaveSceneAs();
     private:
-        OrthographicCameraController m_CameraController;
         Ref<Framebuffer> m_Framebuffer;
 
         Ref<Scene> m_ActiveScene;
-        MapperEngine::Entity m_SquareEntity;
-        MapperEngine::Entity m_CameraEntity;
+        Entity m_SquareEntity;
+        Entity m_CameraEntity;
+
+        EditorCamera m_EditorCamera;
 
         glm::vec4 m_BackgroundCol = {0.1f, 0.1f, 0.1f, 1.0f};
 

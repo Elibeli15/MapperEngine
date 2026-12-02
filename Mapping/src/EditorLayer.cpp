@@ -16,7 +16,7 @@ namespace MapperEngine
 
 	
 	EditorLayer::EditorLayer()
-    : Layer("Test2D"), m_CameraController(1280.0f / 720.0f)
+    : Layer("Test2D")
 	{
 	}
 	
@@ -31,6 +31,9 @@ namespace MapperEngine
 		
 		m_ActiveScene = CreateRef<Scene>();
 
+		m_EditorCamera = EditorCamera(30.0f, 1.778f, 0.1f, 1000.0f);
+
+#if 0
 		Entity square = m_ActiveScene->CreateEntity("Square");
 		square.AddComponent<SpriteRendererComponent>(glm::vec4{ 0.0f, 1.0f, 0.0f, 1.0f });
 
@@ -67,6 +70,7 @@ namespace MapperEngine
 		};
 		
 		m_CameraEntity.AddComponent<NativeScriptComponent>().Bind<CameraController>();
+#endif
 		m_SceneHierarchyPanel.SetContext(m_ActiveScene);
 	}
 	
@@ -86,13 +90,13 @@ namespace MapperEngine
 			(spec.Width != m_ViewportSize.x || spec.Height != m_ViewportSize.y))
 		{
 			m_Framebuffer->Resize((uint32_t)m_ViewportSize.x, (uint32_t)m_ViewportSize.y);
-			m_CameraController.OnResize(m_ViewportSize.x, m_ViewportSize.y);
+			m_EditorCamera.SetViewportSize(m_ViewportSize.x, m_ViewportSize.y);
 			m_ActiveScene->OnViewportResize(m_ViewportSize.x, m_ViewportSize.y);
 		}
-		
+
 		// Update
-		if (m_ViewportFocused)
-			m_CameraController.OnUpdate(ts);
+		//if (m_ViewportFocused)
+		m_EditorCamera.OnUpdate(ts);
 		
 		// Render
 		Renderer2D::ResetStats();
@@ -100,11 +104,8 @@ namespace MapperEngine
 		RenderCommand::SetClearColor(m_BackgroundCol);
 		RenderCommand::Clear();
 		
-		m_ActiveScene->OnUpdate(ts);
-
-		// Renderer2D::BeginScene(m_CameraController.GetCamera());
-		// Renderer2D::DrawQuad({ 0.0f, 0.0f }, { 2.0f, 2.0f }, { 1.0f, 0.0f, 1.0f, 1.0f });
-		// Renderer2D::EndScene();
+		// Update Scene
+		m_ActiveScene->OnUpdateEditor(ts, m_EditorCamera);
 
 		m_Framebuffer->Unbind();
 	}
@@ -226,7 +227,7 @@ namespace MapperEngine
 		Entity selectedEntity = m_SceneHierarchyPanel.GetSelectedEntity();
 		if (selectedEntity && m_GizmoType != -1)
 		{
-			ImGuizmo::SetOrthographic(true);
+			ImGuizmo::SetOrthographic(false);
 			ImGuizmo::SetDrawlist();
 
 			float windowWidth = (float)ImGui::GetWindowWidth();
@@ -234,10 +235,16 @@ namespace MapperEngine
 			ImGuizmo::SetRect(ImGui::GetWindowPos().x, ImGui::GetWindowPos().y, windowWidth, windowHeight);
 
 			// Camera
-			auto cameraEntity = m_ActiveScene->GetPrimaryCameraEntity();
-			const auto& camera = cameraEntity.GetComponent<CameraComponent>().Camera;
-			const glm::mat4& cameraProjection = camera.GetProjectionMatrix(); 
-			glm::mat4 cameryView = glm::inverse(cameraEntity.GetComponent<TransformComponent>().GetTransform());
+
+			// Runtime camera from entity
+			//auto cameraEntity = m_ActiveScene->GetPrimaryCameraEntity();
+			//const auto& camera = cameraEntity.GetComponent<CameraComponent>().Camera;
+			//const glm::mat4& cameraProjection = camera.GetProjection(); 
+			//glm::mat4 cameryView = glm::inverse(cameraEntity.GetComponent<TransformComponent>().GetTransform());
+
+			// Editor Camera
+			const glm::mat4& cameraProjection = m_EditorCamera.GetProjection();
+			glm::mat4 cameryView = m_EditorCamera.GetViewMatrix();
 
 			// Entity transform
 			auto& tc = selectedEntity.GetComponent<TransformComponent>();
@@ -245,13 +252,13 @@ namespace MapperEngine
 
 			// Snapping
 			bool snap = Input::IsKeyPressed(Key::LeftControl);
-			float snapVale = 0.5f;
+			float snapVal = 0.5f;
 			if (m_GizmoType == ImGuizmo::OPERATION::ROTATE)
-				snapVale = 45.0f;
+				snapVal = 45.0f;
 
-			float snapValues[3] = { snapVale, snapVale, snapVale };
+			float snapValues[3] = { snapVal, snapVal, snapVal };
 			
-			ImGuizmo::Manipulate(glm::value_ptr(cameryView), glm::value_ptr(cameraProjection), (ImGuizmo::OPERATION)m_GizmoType, ImGuizmo::MODE::WORLD, glm::value_ptr(transform), nullptr, snap ? snapValues : nullptr);
+			ImGuizmo::Manipulate(glm::value_ptr(cameryView), glm::value_ptr(cameraProjection), (ImGuizmo::OPERATION)m_GizmoType, tc.local ? ImGuizmo::MODE::LOCAL : ImGuizmo::MODE::WORLD, glm::value_ptr(transform), nullptr, snap ? snapValues : nullptr);
 			
 			if (ImGuizmo::IsUsing())
 			{
@@ -266,9 +273,7 @@ namespace MapperEngine
 			}
 		}
 		
-
 		
-
 		ImGui::End();
 		ImGui::PopStyleVar();
 		
@@ -277,7 +282,7 @@ namespace MapperEngine
 	
 	void EditorLayer::OnEvent(Event& e)
 	{
-		m_CameraController.OnEvent(e);
+		m_EditorCamera.OnEvent(e);
 
 		EventDispatcher dispatcher(e);
 		dispatcher.Dispatch<KeyPressedEvent>(MAPPER_BIND_EVENT_FN(EditorLayer::OnKeyPressed));

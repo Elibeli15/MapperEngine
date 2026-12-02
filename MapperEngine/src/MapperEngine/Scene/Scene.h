@@ -1,7 +1,9 @@
 #pragma once
-#include "entt.hpp"
 
 #include "MapperEngine/Core/Timestep.h"
+#include "MapperEngine/Renderer/EditorCamera.h"
+
+#include "entt.hpp"
 
 namespace MapperEngine
 {
@@ -16,7 +18,8 @@ namespace MapperEngine
         Entity CreateEntity(const std::string& name = std::string());
         void DestroyEntity(Entity entity);
 
-        void OnUpdate(Timestep ts);
+        void OnUpdateRuntime(Timestep ts);
+        void OnUpdateEditor(Timestep ts, EditorCamera& camera);
         void OnViewportResize(float width, float height);
 
         Entity GetPrimaryCameraEntity();
