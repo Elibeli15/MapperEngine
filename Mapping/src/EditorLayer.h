@@ -33,10 +33,11 @@ namespace MapperEngine
 
         EditorCamera m_EditorCamera;
 
-        glm::vec4 m_BackgroundCol = {0.1f, 0.1f, 0.1f, 1.0f};
+        glm::vec4 m_BackgroundCol = { 0.1f, 0.1f, 0.1f, 1 };
 
         bool m_ViewportFocused = false, m_ViewportHovered = false;
         glm::vec2 m_ViewportSize = { 0.0f, 0.0f };
+        glm::vec2 m_ViewportBounds[2];
 
         int m_GizmoType = -1;
 
