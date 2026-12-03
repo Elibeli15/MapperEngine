@@ -104,6 +104,9 @@ namespace MapperEngine
 		m_Framebuffer->Bind();
 		RenderCommand::SetClearColor(m_BackgroundCol);
 		RenderCommand::Clear();
+
+		// Clear EntityId attachment to -1
+		m_Framebuffer->ClearColorAttachment(1, -1);
 		
 		// Update Scene
 		m_ActiveScene->OnUpdateEditor(ts, m_EditorCamera);
@@ -117,10 +120,7 @@ namespace MapperEngine
 		int mouseY = (int)my;
 
 		if (mouseX >= 0 && mouseY >=0 && mouseX < (int)viewportSize.x && mouseY < (int)viewportSize.y)
-		{
-			int pixelData = m_Framebuffer->ReadPixel(1, mouseX, mouseY);
-			MAPPER_CORE_WARN("Pixel data = {0}", pixelData);
-		}
+			m_PixelData = m_Framebuffer->ReadPixel(1, mouseX, mouseY);
 		
 
 		m_Framebuffer->Unbind();
@@ -216,6 +216,8 @@ namespace MapperEngine
 		m_SceneHierarchyPanel.OnImguiRender();
 		
 		ImGui::Begin("Stats");
+
+		ImGui::Text("Pixel data: %d", m_PixelData);
 		
 		auto stats = Renderer2D::GetStats();
 		ImGui::Text("Renderer2D Stats:");

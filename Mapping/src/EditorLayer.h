@@ -41,6 +41,8 @@ namespace MapperEngine
 
         int m_GizmoType = -1;
 
+        int m_PixelData = -1;
+
         // Panels
         SceneHierarchyPanel m_SceneHierarchyPanel;
     };
