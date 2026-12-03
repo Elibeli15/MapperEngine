@@ -20,6 +20,7 @@ namespace MapperEngine
         void OnEvent(Event& e) override;
     private:
         bool OnKeyPressed(KeyPressedEvent& e);
+        bool OnMouseButtonPressed(MouseButtonPressedEvent& e);
 
         void NewScene();
         void OpenScene();
@@ -30,6 +31,7 @@ namespace MapperEngine
         Ref<Scene> m_ActiveScene;
         Entity m_SquareEntity;
         Entity m_CameraEntity;
+        Entity m_HoveredEntity;
 
         EditorCamera m_EditorCamera;
 
@@ -40,8 +42,6 @@ namespace MapperEngine
         glm::vec2 m_ViewportBounds[2];
 
         int m_GizmoType = -1;
-
-        int m_PixelData = -1;
 
         // Panels
         SceneHierarchyPanel m_SceneHierarchyPanel;
