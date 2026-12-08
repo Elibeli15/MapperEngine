@@ -34,7 +34,7 @@ This is a camera that is internal to the editor and can not be present in any ex
 # Next Steps
 The Engine doesn't support several, fairly important, features. This makes designing a game with it both impossible and frustating. The following features are being planned for and will be tackled next (not necessarily in this order):
 
-- Entity selection in the viewport
+- ~~Entity selection in the viewport~~
 - Texture support for Sprites
 - Scripting
 - Exporting games
